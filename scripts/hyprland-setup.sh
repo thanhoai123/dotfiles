@@ -47,6 +47,11 @@ PKGS_FEDORA=(
   papirus-icon-theme
   jetbrains-mono-fonts google-noto-sans-cjk-fonts
   google-noto-color-emoji-fonts fontawesome-fonts-all
+  # Bộ gõ Việt/Nhật. Hyprland (wlroots) KHÔNG tự chạy input-method server như
+  # GNOME, và ibus không implement zwp_input_method_v2 -> alacritty/kitty và
+  # app Flatpak sẽ không gõ được. fcitx5 implement native nên dùng fcitx5.
+  fcitx5 fcitx5-unikey fcitx5-mozc
+  fcitx5-gtk fcitx5-qt fcitx5-configtool
 )
 # Lưu ý: cliphist đã có sẵn từ repo Fedora, không cần cài lại.
 # google-noto-sans-cjk-fonts = để đọc/gõ tiếng Nhật (công việc BrSE của bạn).
@@ -94,12 +99,12 @@ dnf -y "${DNF_OPTS[@]}" install "${PKGS_FEDORA[@]}"
 echo
 echo "══> 5/6  Bật service cho người dùng $REAL_USER"
 runuser -l "$REAL_USER" -c 'systemctl --user enable hyprpolkitagent.service' 2>/dev/null \
-  && echo "  ✓ hyprpolkitagent" || echo "  ⚠️  bật hyprpolkitagent thất bại — hyprland.conf vẫn tự start nó"
+  && echo "  ✓ hyprpolkitagent" || echo "  ⚠️  bật hyprpolkitagent thất bại — hyprland.lua vẫn tự start nó"
 
 echo
 echo "══> 6/6  Kiểm tra kết quả"
 ok=0; fail=0
-for b in Hyprland hyprlock hypridle hyprpaper hyprshot waybar wofi mako alacritty; do
+for b in Hyprland hyprlock hypridle hyprpaper hyprshot waybar wofi mako alacritty fcitx5; do
   if command -v "$b" >/dev/null 2>&1; then printf "  ✓ %s\n" "$b"; ok=$((ok+1))
   else printf "  ❌ %s KHÔNG THẤY\n" "$b"; fail=$((fail+1)); fi
 done
@@ -135,6 +140,11 @@ cat <<'TXT'
    SUPER + C          lịch sử clipboard
    Print              chụp vùng chọn
    SUPER + SHIFT + E  thoát Hyprland (về GDM)
+
+ GÕ TIẾNG VIỆT / NHẬT (fcitx5, tự chạy cùng Hyprland)
+   CTRL + SPACE           bật/tắt bộ gõ
+   SUPER + SHIFT + SPACE  xoay vòng us / unikey (Việt) / mozc (Nhật)
+   Cấu hình: fcitx5-configtool
 
  NẾU HỎNG: ở GDM chọn lại "GNOME" — GNOME còn nguyên, không mất gì.
  GỠ SẠCH:  sudo bash ~/hyprland-setup.sh --uninstall

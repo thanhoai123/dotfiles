@@ -1,2 +1,6 @@
 .DS_Store
 *.bak.*
+*.bak
+*.bak-*
+# fcitx5 tự sinh lại, là binary, không cần theo dõi
+fcitx5/conf/cached_layouts

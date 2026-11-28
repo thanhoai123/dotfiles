@@ -30,6 +30,9 @@ if [ "$(uname -s)" = "Linux" ]; then
   link "$DIR/waybar" "$CFG/waybar"
   link "$DIR/wofi"   "$CFG/wofi"
   link "$DIR/mako"   "$CFG/mako"
+  # Bo go Viet/Nhat: fcitx5 ghi nguoc lai thu muc nay khi doi cau hinh,
+  # nen symlink ca thu muc de moi thay doi deu nam trong repo.
+  link "$DIR/fcitx5" "$CFG/fcitx5"
 else
   echo "skip   cau hinh Hyprland (chi chay tren Linux)"
 fi
