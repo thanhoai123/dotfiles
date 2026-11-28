@@ -41,6 +41,7 @@ Mọi thứ nằm trong repo `~/dotfiles`, được symlink vào `~/.config`:
 | `hypr/hyprlock.conf` | màn hình khoá |
 | `hypr/hypridle.conf` | mốc thời gian tự khoá / tắt màn |
 | `hypr/hyprpaper.conf` | ảnh nền |
+| `scripts/wallpaper.sh` | đổi ảnh nền bằng phím tắt |
 | `waybar/config.jsonc` + `style.css` | thanh trạng thái |
 | `wofi/config` + `style.css` | launcher |
 | `mako/config` | thông báo |
@@ -107,6 +108,8 @@ grep -n "decoration.rounding" /usr/share/hypr/stubs/hl.meta.lua
 | `SUPER + L` | khoá màn hình |
 | `SUPER + C` | lịch sử clipboard |
 | `SUPER + X` | lấy mã màu trên màn hình |
+| `SUPER + SHIFT + W` | đổi ảnh nền (bảng chọn có xem trước) |
+| `SUPER + CTRL + W` | ảnh nền kế tiếp |
 | `Print` | chụp vùng chọn → clipboard |
 | `SHIFT + Print` | chụp cả màn → clipboard |
 | `SUPER + Print` | chụp vùng chọn → lưu `~/Pictures` |
@@ -185,17 +188,51 @@ hl.bind(mod .. " + N", hl.dsp.exec_cmd("nautilus"))
 
 Tên dispatcher tra trong `/usr/share/hypr/stubs/hl.meta.lua` (`hl.dsp.`...).
 
-**Đổi ảnh nền** — thay file `~/Pictures/wallpapers/wall.png` rồi:
-
-```bash
-pkill hyprpaper; hyprpaper & disown
-hyprctl hyprpaper listactive      # phải in ra đường dẫn ảnh
-```
+**Đổi ảnh nền** — xem mục 5b ngay dưới.
 
 > ⚠ hyprpaper **0.8 đã đổi cú pháp**. Kiểu cũ `preload =` / `wallpaper = <màn>,<ảnh>`
 > bị **bỏ qua im lặng** — không báo lỗi, nền chỉ đen. Bây giờ phải là khối
 > `wallpaper { monitor = ; path = ; fit_mode = fill }`. Trỏ `path` vào một
 > **thư mục** thì hyprpaper chiếu luân phiên (`order`, `recursive`).
+
+---
+
+## 5b. Ảnh nền — đổi bằng phím tắt
+
+| Phím | Việc |
+|---|---|
+| `SUPER + SHIFT + W` | mở bảng chọn ảnh (wofi, có ảnh xem trước) |
+| `SUPER + CTRL + W` | ảnh kế tiếp |
+
+Thêm ảnh: cứ thả file `.jpg/.png/.webp` vào **`~/Pictures/wallpapers/`**, không
+cần sửa gì cả. Dùng thư mục khác thì đặt biến `WALLPAPER_DIR`.
+
+Dòng lệnh (`~/dotfiles/scripts/wallpaper.sh`):
+
+```bash
+wallpaper.sh pick       # bảng chọn
+wallpaper.sh next       # kế tiếp   · prev · random
+wallpaper.sh set ~/Pictures/anh.jpg
+wallpaper.sh list       # liệt kê ảnh script nhìn thấy
+```
+
+**Vì sao cần script chứ không gọi thẳng `hyprctl hyprpaper wallpaper`:** lệnh IPC
+của hyprpaper **không ghi vào config**, đăng nhập lại là mất. Script giải quyết
+bằng một symlink:
+
+```text
+~/.local/state/hyprpaper/current  ->  ảnh đang chọn
+```
+
+`hyprpaper.conf` trỏ `path` vào symlink đó, script vừa đổi symlink vừa báo cho
+hyprpaper vẽ lại ngay. Lúc đăng nhập, `hyprland.lua` chạy
+`wallpaper.sh init; hyprpaper` trong **cùng một lệnh** — phải vậy vì `exec_cmd`
+không bảo đảm thứ tự, mà symlink thì cần có trước khi hyprpaper đọc config.
+
+Muốn bỏ phím tắt, cố định một ảnh: sửa `hyprpaper.conf`, trỏ `path` thẳng vào
+file ảnh.
+
+---
 
 **Thanh trạng thái** — `waybar/config.jsonc` (module) và `style.css` (màu, cỡ).
 Danh sách module: `man 5 waybar`. Sửa xong: `pkill waybar; waybar & disown`.

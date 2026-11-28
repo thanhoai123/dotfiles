@@ -71,7 +71,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hyprpolkitagent") -- hộp thoại xin mật khẩu
     hl.exec_cmd("waybar")                                 -- thanh trạng thái
     hl.exec_cmd("mako")                                   -- thông báo
-    hl.exec_cmd("hyprpaper")                              -- ảnh nền
+    -- wallpaper.sh init tạo symlink ảnh đang chọn; phải xong TRƯỚC khi
+    -- hyprpaper đọc config, nên gộp một lệnh — exec_cmd không bảo đảm thứ tự.
+    hl.exec_cmd("bash -c '~/dotfiles/scripts/wallpaper.sh init; hyprpaper'")  -- ảnh nền
     hl.exec_cmd("hypridle")                               -- tự khoá / tắt màn
     hl.exec_cmd("nm-applet --indicator")                  -- wifi ở khay
     hl.exec_cmd("blueman-applet")                         -- bluetooth ở khay
@@ -202,6 +204,12 @@ hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 
 -- Lịch sử clipboard
 hl.bind(mod .. " + C", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+
+-- Ảnh nền: thả ảnh vào ~/Pictures/wallpapers/ là dùng được ngay.
+-- Lựa chọn được nhớ qua các lần đăng nhập (xem scripts/wallpaper.sh).
+local wallpaper = "~/dotfiles/scripts/wallpaper.sh"
+hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd(wallpaper .. " pick"))   -- chọn, có xem trước
+hl.bind(mod .. " + CTRL + W",  hl.dsp.exec_cmd(wallpaper .. " next"))   -- ảnh kế tiếp
 
 
 -- ── ĐỔI NGÔN NGỮ (fcitx5) ──────────────────────────────────────

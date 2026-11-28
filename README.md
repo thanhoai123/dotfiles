@@ -15,7 +15,7 @@ Cấu hình cho bộ công cụ làm việc trong terminal: **tmux + Neovim (Laz
 | `wofi/` | Launcher (tìm & mở ứng dụng) | `~/.config/wofi` |
 | `mako/` | Thông báo | `~/.config/mako` |
 | `fcitx5/` | Bộ gõ tiếng Việt (unikey) + tiếng Nhật (mozc) | `~/.config/fcitx5` |
-| `scripts/` | `hyprland-setup.sh` — cài Hyprland trên Fedora | |
+| `scripts/` | `hyprland-setup.sh` (cài Hyprland), `wallpaper.sh` (đổi ảnh nền) | |
 | `docs/` | Hướng dẫn phím tắt và cheat sheet (tiếng Việt) | |
 
 ## Dùng
@@ -82,6 +82,8 @@ giải nén vào `~/.local/share/fonts/` và chạy `fc-cache -f`.
 | `SUPER + L` | Khoá màn hình |
 | `SUPER + C` | Lịch sử clipboard |
 | `SUPER + X` | Lấy mã màu (hyprpicker) |
+| `SUPER + SHIFT + W` | Đổi ảnh nền (chọn, có xem trước) |
+| `SUPER + CTRL + W` | Ảnh nền kế tiếp |
 | `Print` / `SHIFT + Print` | Chụp vùng chọn / cả màn (vào clipboard) |
 | `SUPER + Print` | Chụp vùng chọn, lưu `~/Pictures` |
 | `CTRL + SPACE` | Bật/tắt bộ gõ (fcitx5) |
