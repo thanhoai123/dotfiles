@@ -39,6 +39,13 @@ if [ "$(uname -s)" = "Linux" ]; then
     link "$f" "$HOME/.local/bin/$(basename "$f")"
   done
 
+  # Drop-in cho unit systemd user. Hien co 1 cai: xoa trang thai failed con
+  # sot tu phien truoc (portal/hyprpolkitagent chet luc logout) truoc khi
+  # fumon quet, neu khong thi moi lan login bi bao "Failed unit detected".
+  for d in "$DIR"/systemd/user/*.service.d; do
+    link "$d" "$CFG/systemd/user/$(basename "$d")"
+  done
+
   # Bo go: GNOME dung ibus (khai trong dconf, khong co file de symlink),
   # Hyprland dung fcitx5 (ibus khong implement zwp_input_method_v2 nen duoi
   # Hyprland chi go duoc trong app GTK/Qt). Hai ben doc lap nhau.
