@@ -22,13 +22,13 @@ CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
 link "$DIR/nvim"                              "$CFG/nvim"
 link "$DIR/tmux/tmux.conf"                    "$HOME/.tmux.conf"
 link "$DIR/markdownlint/markdownlint-cli2.yaml" "$HOME/.markdownlint-cli2.yaml"
-link "$DIR/alacritty"                         "$CFG/alacritty"
+link "$DIR/kitty"                             "$CFG/kitty"
 
 # Phan chi danh cho Linux. Tren macOS thi bo qua.
 if [ "$(uname -s)" = "Linux" ]; then
-  # Bo go Viet/Nhat: fcitx5 ghi nguoc lai thu muc nay khi doi cau hinh,
-  # nen symlink ca thu muc de moi thay doi deu nam trong repo.
-  link "$DIR/fcitx5" "$CFG/fcitx5"
+  # Bo go Viet/Nhat tren GNOME dung ibus (ibus-bamboo + ibus-mozc), khai trong
+  # org.gnome.desktop.input-sources chu khong phai file config -> khong symlink
+  # gi ca. fcitx5 da go ngay 2026-11-29.
 
   # GNOME khong doc file config: moi thu nam trong dconf. Nen thay vi symlink
   # thi phai CHAY script de nap vao. Chay duoc nhieu lan, khong nhan doi.
@@ -39,7 +39,7 @@ if [ "$(uname -s)" = "Linux" ]; then
     echo "skip   cau hinh GNOME (khong o trong phien GNOME)"
   fi
 else
-  echo "skip   fcitx5 va GNOME (chi chay tren Linux)"
+  echo "skip   cau hinh GNOME (chi chay tren Linux)"
 fi
 
 echo "Xong. Mo nvim lan dau de LazyVim tu cai plugin."

@@ -39,7 +39,7 @@ bật cái này thì cửa sổ mới tự chèn vào ô trống, tức là ph�
 
 | Phím | Việc |
 |---|---|
-| `SUPER + Return` | Terminal (alacritty) |
+| `SUPER + Return` | Terminal (kitty) |
 | `SUPER` (bấm lẻ) | **Tìm & mở ứng dụng** (Overview, gõ tên luôn) |
 | `SUPER + B` / `E` | Brave (flatpak) / Nautilus |
 | `SUPER + Tab` | Danh sách cửa sổ, chọn rồi nhảy tới — thay `hypr-map -s` cũ |
@@ -119,6 +119,29 @@ nhưng bỏ: `CTRL+SPACE` trùng với phím gợi ý code của IDE. Vì vậy
 | Focus sang màn hình bên | `SUPER + mũi tên` đi xuyên màn hình được, vì `enable-directional-focus-tiled-only = false` |
 | `hyprpicker` (lấy mã màu) | Chưa có thay thế. Cần thì cài `gcolor3` hoặc `gnome-screenshot` rồi đọc màu |
 
+## App đã gỡ cùng Hyprland (2026-11-29)
+
+Gỡ 76 gói nữa sau khi bỏ Hyprland, vì GNOME đã có sẵn thứ thay thế:
+
+| Đã gỡ | GNOME dùng gì thay |
+|---|---|
+| Alacritty | kitty (`SUPER+Return` đã trỏ sang kitty, cấu hình ở `kitty/`) |
+| Rofi + Rofi Theme Selector | Overview (bấm `SUPER` lẻ) |
+| Fcitx 5 Configuration, Keyboard layout viewer | Cài đặt → Bàn phím (ibus) |
+| Bluetooth Manager (blueman) | Cài đặt → Bluetooth |
+| Volume Control (pavucontrol) | Cài đặt → Âm thanh, hoặc `SUPER+S` |
+| nm-applet / nm-connection-editor | Cài đặt → Mạng |
+| Qt5 Settings, Qt6 Settings (qt5ct/qt6ct) | Không cần — GNOME tự lo chủ đề Qt |
+| btop++, Htop | Trình theo dõi hệ thống của GNOME, hoặc `top` |
+| udiskie | GNOME tự gắn USB |
+| papirus-icon-theme | Adwaita |
+| xclip, tumbler, figlet, tesseract, lua, python3-i3ipc | không còn dùng |
+
+Giữ lại dù cũng cài thời Hyprland: `kitty`, `neovim`, `eza`, `ddcutil`
+(chỉnh sáng màn Xiaomi qua DDC/CI — GNOME không làm được), `NetworkManager-tui`,
+`fastfetch`, `wl-clipboard`, `brightnessctl`, `playerctl`, và **toàn bộ font**
+(JetBrains Mono Nerd Font cho terminal, Noto CJK cho tiếng Nhật).
+
 ## Extension đang bật
 
 ```
@@ -133,7 +156,7 @@ background-logo@fedorahosted.org   logo Fedora trên nền
 
 ## Chỗ cần sửa nếu dùng trên máy khác
 
-- `gnome/keybindings.sh` — `lenh=()` ghi cứng `alacritty`, `flatpak run
+- `gnome/keybindings.sh` — `lenh=()` ghi cứng `kitty`, `flatpak run
   com.brave.Browser`, `nautilus`. Đổi theo app bạn dùng.
 - `scripts/wallpaper.sh` — đọc ảnh ở `~/Pictures/wallpapers` (đổi bằng biến
   `WALLPAPER_DIR`). Ảnh **không** nằm trong repo.
@@ -146,7 +169,8 @@ background-logo@fedorahosted.org   logo Fedora trên nền
   Hyprland: hồi đó **phải** dùng fcitx5 vì ibus không implement
   `zwp_input_method_v2`, nên dưới Hyprland chỉ gõ được trong app GTK/Qt.
   GNOME không có hạn chế đó, ibus chạy khắp nơi kể cả Flatpak.
-  Thư mục `fcitx5/` trong repo giữ lại cho máy khác, máy này không dùng.
+  fcitx5 **đã gỡ hẳn** ngày 2026-11-29 (gói lẫn thư mục `fcitx5/` trong repo);
+  ibus khai trong dconf nên không có file nào để symlink.
 - Một Nerd Font cho terminal (icon trong Neovim/lazygit). Fedora không đóng gói
   JetBrainsMono Nerd Font — tải từ
   [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts/releases),

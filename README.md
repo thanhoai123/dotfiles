@@ -9,9 +9,8 @@ Cấu hình cho bộ công cụ làm việc trong terminal: **tmux + Neovim (Laz
 | `nvim/` | Cấu hình LazyVim (extras: Python, Markdown) | `~/.config/nvim` |
 | `tmux/tmux.conf` | `set -g mouse on`, còn lại là mặc định | `~/.tmux.conf` |
 | `markdownlint/` | Tắt các luật markdownlint gây ồn | `~/.markdownlint-cli2.yaml` |
-| `alacritty/` | Terminal, theme Catppuccin Mocha | `~/.config/alacritty` |
+| `kitty/` | Terminal, theme Catppuccin Mocha | `~/.config/kitty` |
 | `gnome/` | Phím tắt GNOME + Tiling Shell (chạy script, xem mục dưới) | dconf |
-| `fcitx5/` | Bộ gõ tiếng Việt (unikey) + tiếng Nhật (mozc) — máy này không dùng | `~/.config/fcitx5` |
 | `scripts/` | `wallpaper.sh` (đổi ảnh nền) | |
 | `docs/` | Hướng dẫn phím tắt và cheat sheet (tiếng Việt) | |
 
@@ -79,7 +78,7 @@ Bảng đầy đủ kèm lý do từng lựa chọn:
 
 ### Chỗ cần sửa nếu dùng trên máy khác
 
-- `gnome/keybindings.sh` — ghi cứng `alacritty`, `flatpak run com.brave.Browser`,
+- `gnome/keybindings.sh` — ghi cứng `kitty`, `flatpak run com.brave.Browser`,
   `nautilus`. Đổi theo app bạn dùng.
 - `scripts/wallpaper.sh` — đọc ảnh ở `~/Pictures/wallpapers` (đổi bằng biến
   `WALLPAPER_DIR`). Ảnh không nằm trong repo.
@@ -87,7 +86,7 @@ Bảng đầy đủ kèm lý do từng lựa chọn:
   chứ không ngủ — `/etc/systemd/logind.conf.d/50-surface-lid.conf` đặt
   `HandleLidSwitch=lock`. File ngoài repo, phải tạo lại bằng tay.
 - Bộ gõ: GNOME dùng **ibus** (`ibus-bamboo` + `ibus-mozc`), khai trong
-  `org.gnome.desktop.input-sources`. Thư mục `fcitx5/` giữ lại cho máy khác.
+  `org.gnome.desktop.input-sources` — khai trong dconf nên không có file để symlink.
 - Một Nerd Font cho terminal. Fedora không đóng gói JetBrainsMono Nerd Font — tải
   từ [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts/releases),
   giải nén vào `~/.local/share/fonts/`, rồi `fc-cache -f`.

@@ -84,7 +84,7 @@ echo "── Mở app + ảnh nền ──"
 W="$HOME/dotfiles/scripts/wallpaper.sh"
 root=/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings
 declare -a ten=(   "Terminal"   "Trinh duyet"                   "Quan ly tep" "Chon anh nen"  "Anh nen ke tiep" )
-declare -a lenh=(  "alacritty"  "flatpak run com.brave.Browser" "nautilus"    "$W pick"       "$W next"         )
+declare -a lenh=(  "kitty"      "flatpak run com.brave.Browser" "nautilus"    "$W pick"       "$W next"         )
 declare -a phim=(  "<Super>Return" "<Super>b"                   "<Super>e"    "<Super><Shift>w" "<Super><Control>w" )
 
 danh_sach=""
