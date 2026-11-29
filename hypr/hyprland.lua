@@ -8,27 +8,128 @@
 -- ═══════════════════════════════════════════════════════════════
 
 -- ── MÀN HÌNH ───────────────────────────────────────────────────
--- Surface Laptop 4 13.5" = 2256x1504 (3:2, ~201 PPI)
--- scale 1.6 -> 1410x940 logic (cả 2 chiều chia hết, Hyprland không cảnh báo)
--- Muốn chữ TO hơn: đổi 1.6 thành 1.5 (Hyprland sẽ tự làm tròn nhẹ)
--- Muốn chữ NHỎ hơn: đổi thành 1.333333
-hl.monitor({
-    output   = "eDP-1",
-    mode     = "2256x1504@60",
-    position = "0x0",
-    scale    = 1.6,
-})
+-- Bố trí màn hình KHÔNG cố định trong file này. Tên bố trí đang dùng được
+-- đọc từ ~/.config/hypr/monitor-preset, đổi bằng:
+--   • SUPER + SHIFT + P   -> hiện menu chọn
+--   • hypr-screen tren|phai|trai|chi-ngoai|chi-laptop|guong
+--   • hypr-screen         -> cũng hiện menu
+-- Sau khi đổi, script ghi file rồi gọi `hyprctl reload`, config này đọc lại.
+--
+-- CÁCH HYPRLAND XẾP MÀN HÌNH: mọi màn nằm trên MỘT mặt phẳng toạ độ logic
+-- (toạ độ sau khi chia scale). Chuột đi từ màn này sang màn kia chỉ khi hai
+-- mép thực sự chạm nhau trên mặt phẳng đó. Vậy nên để chuột đi "tự nhiên",
+-- việc duy nhất cần làm là đặt `position` sao cho khớp bàn làm việc thật.
+--
+--   eDP-1 (laptop) : 2256x1504 ÷ scale 1.6 = 1410 x 940 logic
+--   DP-2  (Xiaomi) : 3440x1440 ÷ scale 1   = 3440 x 1440 logic
+--
+-- Bố trí "tren" (màn 34" kê cao phía sau, laptop ở dưới, canh giữa):
+--        x=0                                          x=3440
+--   y=0  ┌──────────────────────────────────────────────┐
+--        │              DP-2  3440x1440                 │
+-- y=1440 └───────────────┬──────────────┬───────────────┘
+--                        │ eDP-1 1410x940│  ← chuột đi LÊN là qua màn 34"
+-- y=2380                 └──────────────┘
+--                      x=1015        x=2425
+--   x = (3440 - 1410) / 2 = 1015  (canh giữa)   y = 1440 (ngay dưới DP-2)
 
--- Màn ngoài cắm vào tự nhận, đặt bên phải
-hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = 1,
-})
+local HOME = os.getenv("HOME")
+
+-- GDM khởi động Hyprland với PATH chỉ có /usr/local/bin:/usr/bin, nên các
+-- script tự viết trong ~/.local/bin KHÔNG được tìm thấy khi gọi bằng tên.
+-- Dùng BIN .. "<tên script>" cho chắc, và cũng vá PATH ở khối môi trường.
+local BIN = HOME .. "/.local/bin/"
+
+-- Thông số 2 màn. Đổi scale ở đây thì mọi bố trí dưới tự tính lại vị trí.
+local LAPTOP      = "eDP-1"
+local LAPTOP_MODE = "2256x1504@60"
+local LAPTOP_SCL  = 1.6
+local LAPTOP_W    = 2256 / LAPTOP_SCL   -- 1410 logic
+local LAPTOP_H    = 1504 / LAPTOP_SCL   --  940 logic
+
+-- Khớp theo description nên cắm cổng nào (DP-2 / HDMI-A-1...) cũng đúng
+local EXT      = "desc:Xiaomi Corporation Mi monitor"
+local EXT_MODE = "3440x1440@60"
+local EXT_SCL  = 1
+local EXT_W    = 3440 / EXT_SCL
+local EXT_H    = 1440 / EXT_SCL
+
+local function pos(x, y) return string.format("%dx%d", math.floor(x), math.floor(y)) end
+
+-- Mỗi bố trí trả về danh sách spec màn hình, áp dụng theo thứ tự.
+local LAYOUTS = {
+    -- Màn ngoài ở TRÊN / SAU laptop, canh giữa ngang
+    ["tren"] = {
+        nhan = 'Màn 34" ở TRÊN laptop (canh giữa)',
+        { output = EXT,    mode = EXT_MODE,    scale = EXT_SCL,    position = pos(0, 0) },
+        { output = LAPTOP, mode = LAPTOP_MODE, scale = LAPTOP_SCL,
+          position = pos((EXT_W - LAPTOP_W) / 2, EXT_H) },
+    },
+
+    -- Màn ngoài bên PHẢI laptop, canh giữa dọc
+    ["phai"] = {
+        nhan = 'Màn 34" bên PHẢI laptop (canh giữa)',
+        { output = LAPTOP, mode = LAPTOP_MODE, scale = LAPTOP_SCL,
+          position = pos(0, (EXT_H - LAPTOP_H) / 2) },
+        { output = EXT,    mode = EXT_MODE,    scale = EXT_SCL, position = pos(LAPTOP_W, 0) },
+    },
+
+    -- Màn ngoài bên TRÁI laptop, canh giữa dọc
+    ["trai"] = {
+        nhan = 'Màn 34" bên TRÁI laptop (canh giữa)',
+        { output = EXT,    mode = EXT_MODE,    scale = EXT_SCL, position = pos(0, 0) },
+        { output = LAPTOP, mode = LAPTOP_MODE, scale = LAPTOP_SCL,
+          position = pos(EXT_W, (EXT_H - LAPTOP_H) / 2) },
+    },
+
+    -- Chỉ dùng màn ngoài (gập laptop lại vẫn chạy)
+    ["chi-ngoai"] = {
+        nhan = 'CHỈ màn 34" (tắt màn laptop)',
+        { output = EXT,    mode = EXT_MODE, scale = EXT_SCL, position = pos(0, 0) },
+        { output = LAPTOP, disabled = true },
+    },
+
+    -- Chỉ dùng màn laptop (rút cáp / tắt màn ngoài)
+    ["chi-laptop"] = {
+        nhan = "CHỈ màn laptop (tắt màn ngoài)",
+        { output = LAPTOP, mode = LAPTOP_MODE, scale = LAPTOP_SCL, position = pos(0, 0) },
+        { output = EXT,    disabled = true },
+    },
+
+    -- Soi gương: màn ngoài chiếu lại y nội dung màn laptop (để trình chiếu)
+    ["guong"] = {
+        nhan = "SOI GƯƠNG màn laptop lên màn 34\"",
+        { output = LAPTOP, mode = LAPTOP_MODE, scale = LAPTOP_SCL, position = pos(0, 0) },
+        { output = EXT,    mode = EXT_MODE,    scale = EXT_SCL,
+          position = pos(0, 0), mirror = LAPTOP },
+    },
+}
+
+local MAC_DINH = "tren"
+
+local function doc_preset()
+    local f = io.open(HOME .. "/.config/hypr/monitor-preset", "r")
+    if not f then return MAC_DINH end
+    local ten = f:read("*l") or ""
+    f:close()
+    ten = ten:gsub("%s+", "")
+    if LAYOUTS[ten] then return ten end
+    return MAC_DINH
+end
+
+local PRESET = doc_preset()
+for _, spec in ipairs(LAYOUTS[PRESET]) do
+    hl.monitor(spec)
+end
+
+-- Màn lạ khác cắm vào: Hyprland tự xếp, không phá bố trí trên
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 
 -- ── BIẾN MÔI TRƯỜNG ────────────────────────────────────────────
+-- PATH: thêm ~/.local/bin và ~/bin (GDM không source ~/.bash_profile)
+hl.env("PATH", HOME .. "/.local/bin:" .. HOME .. "/bin:/usr/local/bin:/usr/bin")
+
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
@@ -163,6 +264,11 @@ hl.config({
         disable_splash_rendering = true,
         force_default_wallpaper = 0,
         vrr                     = 0,
+        -- ⚠ QUAN TRỌNG: luôn để true. Nếu false thì khi màn hình đã tắt
+        -- (dpms off) bấm phím / lắc chuột KHÔNG bật lại được, màn đen y
+        -- như máy đã tắt -> dễ bấm nút nguồn làm mất việc đang làm.
+        key_press_enables_dpms  = true,
+        mouse_move_enables_dpms = true,
     },
 
     debug = {
@@ -256,12 +362,60 @@ hl.bind(mod .. " + mouse:272",  hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mod .. " + mouse:273",  hl.dsp.window.resize(), { mouse = true })
 
 
+-- ── PHÍM TẮT: NHIỀU MÀN HÌNH ───────────────────────────────────
+-- Chọn màn hình bằng HƯỚNG HÌNH HỌC, khớp với bố trí thật ở đầu file:
+--   "u" = màn ở trên (DP-2 34")   "d" = màn ở dưới (eDP-1 laptop)
+--   "l" / "r" = bên trái / phải   (dùng khi xếp cạnh nhau)
+-- Cũng có thể chỉ tên cụ thể: hl.dsp.focus({ monitor = "eDP-1" })
+-- hoặc tương đối theo thứ tự: { monitor = "+1" } / { monitor = "-1" }
+
+-- SUPER + ALT + mũi tên : chuyển FOCUS sang màn hình theo hướng
+hl.bind(mod .. " + ALT + up",    hl.dsp.focus({ monitor = "u" }))
+hl.bind(mod .. " + ALT + down",  hl.dsp.focus({ monitor = "d" }))
+hl.bind(mod .. " + ALT + left",  hl.dsp.focus({ monitor = "l" }))
+hl.bind(mod .. " + ALT + right", hl.dsp.focus({ monitor = "r" }))
+
+-- SUPER + SHIFT + ALT + mũi tên : NÉM CỬA SỔ đang focus sang màn hình đó
+hl.bind(mod .. " + SHIFT + ALT + up",    hl.dsp.window.move({ monitor = "u" }))
+hl.bind(mod .. " + SHIFT + ALT + down",  hl.dsp.window.move({ monitor = "d" }))
+hl.bind(mod .. " + SHIFT + ALT + left",  hl.dsp.window.move({ monitor = "l" }))
+hl.bind(mod .. " + SHIFT + ALT + right", hl.dsp.window.move({ monitor = "r" }))
+
+-- SUPER + CTRL + ALT + mũi tên : KÉO CẢ WORKSPACE sang màn hình đó
+hl.bind(mod .. " + CTRL + ALT + up",    hl.dsp.workspace.move({ monitor = "u" }))
+hl.bind(mod .. " + CTRL + ALT + down",  hl.dsp.workspace.move({ monitor = "d" }))
+hl.bind(mod .. " + CTRL + ALT + left",  hl.dsp.workspace.move({ monitor = "l" }))
+hl.bind(mod .. " + CTRL + ALT + right", hl.dsp.workspace.move({ monitor = "r" }))
+
+-- Cách gõ nhanh một tay: dấu phẩy / dấu chấm = màn trước / màn sau
+hl.bind(mod .. " + comma",          hl.dsp.focus({ monitor = "-1" }))
+hl.bind(mod .. " + period",         hl.dsp.focus({ monitor = "+1" }))
+hl.bind(mod .. " + SHIFT + comma",  hl.dsp.window.move({ monitor = "-1" }))
+hl.bind(mod .. " + SHIFT + period", hl.dsp.window.move({ monitor = "+1" }))
+hl.bind(mod .. " + CTRL + comma",   hl.dsp.workspace.move({ monitor = "-1" }))
+hl.bind(mod .. " + CTRL + period",  hl.dsp.workspace.move({ monitor = "+1" }))
+
+-- Đổi BỐ TRÍ màn hình (trên / phải / trái / chỉ một màn / soi gương)
+hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd(BIN .. "hypr-screen"))
+
+-- Bản đồ cửa sổ: app nào đang ở màn hình / workspace nào (~/.local/bin/hypr-map)
+hl.bind(mod .. " + TAB",        hl.dsp.exec_cmd(BIN .. "hypr-map -s"))        -- chọn & nhảy tới
+hl.bind(mod .. " + SHIFT + M",  hl.dsp.exec_cmd("kitty " .. BIN .. "hypr-map -w"))  -- xem liên tục
+
+
 -- ── PHÍM CHỨC NĂNG SURFACE ─────────────────────────────────────
 -- Surface Laptop 4 cần Fn+F1..F3 cho âm lượng; mã phím chuẩn vẫn nhận
 hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),        { locked = true, repeating = true })
 hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),       { locked = true })
 hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),     { locked = true })
+
+-- ── CHỌN NGUỒN PHÁT / MICRO (~/.local/bin/hypr-audio) ──────────
+-- Mỗi màn hình HDMI/DP mang theo một "sink" riêng; PipeWire KHÔNG tự chuyển
+-- sang khi cắm màn. Dùng các phím dưới để chuyển, có kéo theo app đang phát.
+hl.bind(mod .. " + SHIFT + A", hl.dsp.exec_cmd(BIN .. "hypr-audio"))      -- menu nguồn phát
+hl.bind(mod .. " + ALT + A",   hl.dsp.exec_cmd(BIN .. "hypr-audio -t"))   -- đảo nhanh loa <-> màn hình
+hl.bind(mod .. " + CTRL + A",  hl.dsp.exec_cmd(BIN .. "hypr-audio -i"))   -- menu micro
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 10%+"),                           { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%-"),                           { locked = true, repeating = true })
 

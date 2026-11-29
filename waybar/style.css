@@ -34,6 +34,7 @@ window#waybar {
 /* Các nhóm module */
 #workspaces,
 #submap,
+#window,
 #clock,
 #tray,
 #cpu, #temperature, #backlight, #pulseaudio, #bluetooth, #network, #battery {
@@ -68,6 +69,13 @@ window#waybar {
 }
 
 #submap { color: @peach; }
+
+/* App đang focus trên ĐÚNG màn hình này (separate-outputs) */
+#window { color: @lavender; }
+window#waybar.empty #window {
+  background-color: transparent;
+  color: @overlay;
+}
 
 /* Đồng hồ ở giữa — nổi bật hơn */
 #clock {

@@ -8,7 +8,7 @@
   "margin-right": 8,
 
   "modules-left":   ["hyprland/workspaces", "hyprland/submap"],
-  "modules-center": ["clock"],
+  "modules-center": ["hyprland/window", "clock"],
   "modules-right":  ["tray", "cpu", "temperature", "backlight", "pulseaudio", "bluetooth", "network", "battery"],
 
   "hyprland/workspaces": {
@@ -23,6 +23,17 @@
   },
 
   "hyprland/submap": { "format": "✦ {}", "tooltip": false },
+
+  // separate-outputs: mỗi bar chỉ hiện app đang focus của ĐÚNG màn hình nó nằm trên
+  "hyprland/window": {
+    "format": "{class}",
+    "separate-outputs": true,
+    "max-length": 40,
+    "tooltip-format": "{title}",
+    "rewrite": {
+      "": "—"
+    }
+  },
 
   "clock": {
     "format": "{:%H:%M}",
@@ -63,7 +74,10 @@
     "format-muted": "󰝟 tắt",
     "format-bluetooth": "󰂯 {volume}%",
     "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
-    "on-click": "pavucontrol",
+    "on-click":        "hypr-audio",      // chuột trái: chọn nguồn phát
+    "on-click-right":  "pavucontrol",     // chuột phải: mixer từng ứng dụng
+    "on-click-middle": "hypr-audio -t",   // chuột giữa: đảo nhanh loa <-> màn hình
+    "tooltip-format": "{desc} — {volume}%",
     "scroll-step": 5
   },
 
