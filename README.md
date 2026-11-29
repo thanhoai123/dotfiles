@@ -42,6 +42,7 @@ trong phiên GNOME:
 ```bash
 ~/dotfiles/gnome/keybindings.sh   # phím tắt
 ~/dotfiles/gnome/tiling.sh        # chia màn hình (Tiling Shell)
+~/dotfiles/gnome/toc-do.sh        # rút ngắn hoạt ảnh, bớt blur cho nhẹ GPU
 ```
 
 Chạy lại bao nhiêu lần cũng được, không nhân đôi.

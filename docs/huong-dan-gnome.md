@@ -14,6 +14,7 @@ ghi vào dconf bằng `gsettings`, chạy lại bao nhiêu lần cũng được,
 |---|---|
 | `gnome/keybindings.sh` | Phím tắt: mở app, workspace, cửa sổ, chụp ảnh, bộ gõ |
 | `gnome/tiling.sh` | Tiling Shell: tự xếp cửa sổ, focus theo hướng, nới cửa sổ |
+| `gnome/toc-do.sh` | Rút ngắn hoạt ảnh, tắt blur ở Overview |
 
 `install.sh` tự chạy cả hai khi thấy đang ở trong phiên GNOME.
 
@@ -32,6 +33,36 @@ không khởi động lại shell được như hồi X11.
 GNOME 51, còn được bảo trì, và có đủ thứ cần. Điểm then chốt là
 `enable-autotiling = true` — mặc định Tiling Shell chỉ xếp khi mình kéo cửa sổ;
 bật cái này thì cửa sổ mới tự chèn vào ô trống, tức là phần giống Hyprland nhất.
+
+## Làm GNOME phản hồi nhanh gần bằng Hyprland
+
+Hai thứ quyết định cảm giác "nhanh", `gnome/toc-do.sh` chỉnh cả hai:
+
+**Độ dài hoạt ảnh** — mắt đánh giá nhanh/chậm gần như hoàn toàn theo cái này
+chứ không theo FPS. GNOME mặc định 250–400ms cho Overview và đổi workspace,
+cấu hình Hyprland cũ để ~100ms. Just Perfection có sẵn hệ số nhân (bảng trong
+`lib/Manager.js` của nó):
+
+| giá trị | hệ số | | giá trị | hệ số |
+|---|---|---|---|---|
+| 0 | tắt hẳn | | 4 | ×0.6 |
+| 1 | mặc định ×1.0 | | 5 | ×0.8 |
+| 2 | ×0.01 | | 6 | ×1.3 |
+| 3 | **×0.2 ← đang dùng** | | 7 | ×1.6 |
+
+Chọn 3 vì vẫn còn đủ chuyển cảnh để không mất phương hướng khi đổi workspace,
+nhưng ngắn tới mức coi như tức thì.
+
+**Blur** — Blur My Shell làm mờ nền Overview, tức một lượt blur **toàn màn
+hình** mỗi lần bấm `SUPER`. Máy này GPU tích hợp (Ryzen 5 Renoir) kéo 3440×1440
+cộng 2256×1504 nên đó là việc thật. Đã tắt blur ở Overview, popup và app folder;
+giữ ở panel và dock vì chúng mờ một lần rồi đứng yên, không tốn gì thêm.
+
+**Phần không sửa được**: GNOME Shell viết bằng JavaScript (GJS) nên có dừng gom
+rác, còn Hyprland là C++ chạy thẳng. Khoảng cách đó thu hẹp chứ không xoá.
+
+Muốn đổi mức: sửa số trong `gnome/toc-do.sh` rồi chạy lại, đừng chỉnh trong giao
+diện Just Perfection — lần cài lại máy là mất.
 
 ## Bảng phím tắt
 

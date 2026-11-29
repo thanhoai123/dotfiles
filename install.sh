@@ -35,6 +35,7 @@ if [ "$(uname -s)" = "Linux" ]; then
   if [ "${XDG_CURRENT_DESKTOP:-}" = "GNOME" ]; then
     echo "run    gnome/keybindings.sh"; "$DIR/gnome/keybindings.sh" >/dev/null
     echo "run    gnome/tiling.sh";      "$DIR/gnome/tiling.sh"      >/dev/null
+    echo "run    gnome/toc-do.sh";      "$DIR/gnome/toc-do.sh"      >/dev/null
   else
     echo "skip   cau hinh GNOME (khong o trong phien GNOME)"
   fi
