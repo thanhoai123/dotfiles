@@ -52,9 +52,13 @@ if [ "$(uname -s)" = "Linux" ]; then
   # fcitx5 ghi nguoc lai thu muc nay khi doi cau hinh -> symlink ca thu muc.
   link "$DIR/fcitx5" "$CFG/fcitx5"
 
-  # Engine mozc cua ibus (GNOME) mac dinh doi ban phim sang JIS. File nay ghim
-  # layout=us. Chi symlink 1 file: thu muc mozc con chua database nhi phan.
+  # Ban phim la JIS, nhung engine cua ibus khai layout rieng va keo nguoc ve
+  # US moi lan doi kieu go. Hai file duoi ghim ca hai engine ve jp.
+  # Chi symlink 1 file cho mozc: thu muc mozc con chua database nhi phan.
   link "$DIR/gnome/mozc-ibus_config.textproto" "$CFG/mozc/ibus_config.textproto"
+  link "$DIR/gnome/ibus-component" "$CFG/ibus-component"
+  link "$DIR/gnome/environment.d-10-ibus-component-path.conf" \
+       "$CFG/environment.d/10-ibus-component-path.conf"
 
   # GNOME khong doc file config: moi thu nam trong dconf. Nen thay vi symlink
   # thi phai CHAY script de nap vao. Chay duoc nhieu lan, khong nhan doi.

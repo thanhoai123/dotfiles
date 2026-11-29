@@ -2,27 +2,27 @@
 # Group Name
 Name=Default
 # Layout
-Default Layout=us
+Default Layout=jp
 # Default Input Method
 DefaultIM=unikey
 
 [Groups/0/Items/0]
 # Name
-Name=keyboard-us
+Name=keyboard-jp
 # Layout
-Layout=us
+# Layout=
 
 [Groups/0/Items/1]
 # Name
 Name=unikey
 # Layout
-Layout=us
+# Layout=
 
 [Groups/0/Items/2]
 # Name
 Name=mozc
 # Layout
-Layout=us
+# Layout=
 
 [GroupOrder]
 0=Default

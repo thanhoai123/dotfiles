@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ghi đè component bamboo của ibus, CHỈ để đổi thẻ layout: us -> jp.
+
+  Vì sao cần: trên GNOME layout bàn phím đi theo input source đang chọn, và
+  engine Bamboo khai cứng layout "us" (xem
+  /usr/share/ibus-bamboo/engines/us.xml). Nên mỗi lần chuyển sang tiếng Việt
+  là ibus đổi bàn phím vật lý sang US, trong khi phần còn lại đã là JIS.
+  gsettings không với tới được layout của engine, và GNOME bỏ qua tuỳ chọn
+  "use-system-keyboard-layout" của ibus (đã kiểm: gnome-shell không hề
+  tham chiếu khoá đó).
+
+  File hệ thống dùng <engines exec="... --xml"/> để binary tự sinh danh sách;
+  ở đây nhúng thẳng engine để sửa được layout mà không cần quyền root.
+  ibus tìm component theo IBUS_COMPONENT_PATH — xem
+  gnome/environment.d-10-ibus-component-path.conf.
+
+  ĐÁNH ĐỔI: file này che bản của hệ thống. Nếu nâng cấp ibus-bamboo mà nó
+  thêm engine hay sửa gì trong component, phải cập nhật lại file này.
+  Phiên bản đối chiếu khi viết: ibus-bamboo 0.8.4.
+-->
+<component>
+    <name>org.freedesktop.IBus.bamboo</name>
+    <description>Vietnamese input engine for IBus</description>
+    <exec>/usr/libexec/ibus-engine-bamboo --ibus</exec>
+    <version>0.8.4</version>
+    <author>Luong Thanh Lam &lt;ltlam93@gmail.com&gt;</author>
+    <license>GPLv3</license>
+    <homepage>https://github.com/BambooEngine/ibus-bamboo/</homepage>
+    <textdomain>ibus-bamboo</textdomain>
+    <engines>
+        <engine>
+            <symbol>vi</symbol>
+            <name>Bamboo::Us</name>
+            <language>vi</language>
+            <license>GPLv3</license>
+            <author>Luong Thanh Lam &lt;ltlam93@gmail.com&gt;</author>
+            <icon>/usr/share/ibus-bamboo/icons/vi.svg</icon>
+            <layout>jp</layout>
+            <longname>Bamboo</longname>
+            <description>Vietnamese input method editor (layout JIS)</description>
+            <rank>1</rank>
+            <setup>/usr/libexec/ibus-engine-bamboo -gui</setup>
+        </engine>
+    </engines>
+</component>
