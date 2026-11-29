@@ -1,34 +1,51 @@
-/* Wofi — Catppuccin Mocha */
+/* ═══════════════════════════════════════════════════
+   Wofi — macOS Spotlight (nền đục)
+   ═══════════════════════════════════════════════════
+   Spotlight: một khối bo tròn to, ô nhập liền mạch không viền, danh sách
+   phẳng, dòng đang chọn tô xanh hệ thống. Không viền màu quanh cửa sổ.
+   ═══════════════════════════════════════════════════ */
 window {
   margin: 0;
-  background-color: rgba(30, 30, 46, 0.96);
-  border: 2px solid #cba6f7;
+  background-color: #1c1c1e;
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 14px;
-  font-family: "JetBrains Mono", sans-serif;
-  font-size: 13px;
+  font-family: "Inter", "Cantarell", sans-serif;
+  font-size: 14px;
+  color: #f5f5f7;
 }
+
+/* Ô tìm kiếm: liền với khối, chỉ phân cách bằng một sợi kẻ như Spotlight */
 #input {
-  margin: 10px;
-  padding: 8px 12px;
+  margin: 0;
+  padding: 14px 18px;
   border: none;
-  border-radius: 10px;
-  color: #cdd6f4;
-  background-color: #313244;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px 14px 0 0;
+  background-color: transparent;
+  color: #f5f5f7;
+  font-size: 17px;
+  font-weight: 400;
 }
-#input:focus { border: 2px solid #89b4fa; }
-#inner-box { margin: 6px; background-color: transparent; }
+/* Chữ nhắc + kính lúp: ghim màu xám nhạt. Không ghim thì wofi lấy màu
+   placeholder của theme GTK đang dùng và ra màu lạc tông. */
+#input image       { color: rgba(245, 245, 247, 0.45); }
+#input placeholder { color: rgba(245, 245, 247, 0.45); }
+#prompt            { color: rgba(245, 245, 247, 0.45); }
+
 #outer-box { margin: 0; background-color: transparent; }
-#scroll { margin: 0 6px; }
-#text { margin: 0 8px; color: #cdd6f4; }
+#inner-box { margin: 6px; background-color: transparent; }
+#scroll     { margin: 0 4px; }
+#text       { margin: 0 10px; color: #f5f5f7; }
+#unselected { color: rgba(245, 245, 247, 0.75); }
+
 #entry {
-  padding: 7px;
-  border-radius: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
 }
 #entry:selected {
-  background-color: #cba6f7;
+  background-color: #0860f2;   /* đúng màu nhấn của WhiteSur */
 }
 #entry:selected #text {
-  color: #11111b;
-  font-weight: bold;
+  color: #ffffff;
+  font-weight: 500;
 }
-#unselected { color: #bac2de; }

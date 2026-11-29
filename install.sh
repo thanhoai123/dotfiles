@@ -32,6 +32,11 @@ if [ "$(uname -s)" = "Linux" ]; then
   link "$DIR/wofi"   "$CFG/wofi"
   link "$DIR/mako"   "$CFG/mako"
 
+  # GTK3: duoi Hyprland khong co ai cap XSettings cho app Wayland, nen GTK3
+  # doc theme tu chinh file nay. Thieu no la nm-applet/blueman chay theme
+  # mac dinh. Trong phien GNOME thi gsettings thang the, file nay vo hai.
+  link "$DIR/gtk/settings.ini" "$CFG/gtk-3.0/settings.ini"
+
   # Script rieng cho Hyprland. Phai nam trong ~/.local/bin vi cac bind goi
   # bang duong dan tuyet doi; link chu khong copy de sua trong repo la an ngay.
   mkdir -p "$HOME/.local/bin"
@@ -45,6 +50,10 @@ if [ "$(uname -s)" = "Linux" ]; then
   for d in "$DIR"/systemd/user/*.service.d; do
     link "$d" "$CFG/systemd/user/$(basename "$d")"
   done
+
+  # Theme macOS (WhiteSur). Chay cho CA hai phien: gsettings dung chung, con
+  # css gtk4 thi libadwaita doc bat ke dang o GNOME hay Hyprland.
+  echo "run    scripts/giao-dien.sh"; "$DIR/scripts/giao-dien.sh" > /dev/null
 
   # Bo go: GNOME dung ibus (khai trong dconf, khong co file de symlink),
   # Hyprland dung fcitx5 (ibus khong implement zwp_input_method_v2 nen duoi

@@ -1,11 +1,13 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 34,
-  "spacing": 4,
-  "margin-top": 6,
-  "margin-left": 8,
-  "margin-right": 8,
+  // macOS: menu bar liền một dải, sát mép trên, không có lề.
+  // Cao 30 cho vừa tỉ lệ menu bar macOS (24pt @1x, ta để dư cho dễ bấm).
+  "height": 30,
+  "spacing": 2,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
 
   "modules-left":   ["hyprland/workspaces", "hyprland/submap"],
   "modules-center": ["hyprland/window", "clock"],

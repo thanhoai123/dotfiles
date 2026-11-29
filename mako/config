@@ -1,23 +1,29 @@
-# Thông báo — Catppuccin Mocha
-font=JetBrains Mono 11
-background-color=#1e1e2eee
-text-color=#cdd6f4
-border-color=#cba6f7
-progress-color=over #313244
-border-size=2
-border-radius=10
-padding=12
-margin=8
+# Thông báo — macOS (nền đục)
+#
+# Dáng macOS: thẻ bo tròn nhiều, KHÔNG viền màu, nằm góc trên phải, nền đục.
+# Viền chỉ là một sợi rất nhạt cho tách khỏi nền.
+font=Inter 11
+background-color=#2c2c2eff
+text-color=#f5f5f7
+border-color=#ffffff1a
+progress-color=over #0860f2
+border-size=1
+border-radius=14
+padding=14
+margin=10
 default-timeout=6000
 anchor=top-right
 layer=overlay
 max-visible=5
-icon-path=/usr/share/icons/Papirus-Dark
+# Trước đây trỏ vào Papirus-Dark — bộ đó KHÔNG có trên máy, nên icon thông báo
+# bị rỗng. WhiteSur-dark là bộ icon macOS đã cài sẵn ở ~/.local/share/icons.
+icon-path=/home/thanhoai123/.local/share/icons/WhiteSur-dark
 
 [urgency=low]
-border-color=#45475a
+text-color=#f5f5f7b3
 default-timeout=4000
 
 [urgency=critical]
-border-color=#f38ba8
+border-color=#ff453aff
+border-size=2
 default-timeout=0
