@@ -52,12 +52,17 @@ if [ "$(uname -s)" = "Linux" ]; then
   # fcitx5 ghi nguoc lai thu muc nay khi doi cau hinh -> symlink ca thu muc.
   link "$DIR/fcitx5" "$CFG/fcitx5"
 
+  # Engine mozc cua ibus (GNOME) mac dinh doi ban phim sang JIS. File nay ghim
+  # layout=us. Chi symlink 1 file: thu muc mozc con chua database nhi phan.
+  link "$DIR/gnome/mozc-ibus_config.textproto" "$CFG/mozc/ibus_config.textproto"
+
   # GNOME khong doc file config: moi thu nam trong dconf. Nen thay vi symlink
   # thi phai CHAY script de nap vao. Chay duoc nhieu lan, khong nhan doi.
   if [ "${XDG_CURRENT_DESKTOP:-}" = "GNOME" ]; then
     echo "run    gnome/keybindings.sh"; "$DIR/gnome/keybindings.sh" >/dev/null
     echo "run    gnome/tiling.sh";      "$DIR/gnome/tiling.sh"      >/dev/null
     echo "run    gnome/toc-do.sh";      "$DIR/gnome/toc-do.sh"      >/dev/null
+    echo "run    gnome/bo-go.sh";       "$DIR/gnome/bo-go.sh"       >/dev/null
   else
     echo "skip   cau hinh GNOME (khong o trong phien GNOME)"
   fi
