@@ -264,6 +264,72 @@ Danh sách module: `man 5 waybar`. Sửa xong: `pkill waybar; waybar & disown`.
 
 ---
 
+## 5c. Giao diện sáng / tối — `hypr-theme`
+
+`SUPER + SHIFT + T` đảo sáng ⇄ tối. Hoặc:
+
+```bash
+hypr-theme            # menu wofi chọn
+hypr-theme sang       # bật sáng
+hypr-theme toi        # bật tối
+hypr-theme -s         # xem từng lớp đang ở màu nào
+hypr-theme -g         # in preset đang dùng (cho script khác)
+```
+
+Preset nằm ở `~/.config/hypr/theme-preset`, y như `monitor-preset` của
+`hypr-screen`.
+
+### Vì sao một lệnh mà phải sửa bảy chỗ
+
+Dưới Hyprland **không có "chế độ tối của hệ thống"**: mỗi thành phần tự giữ màu
+của nó, đổi thiếu một lớp là lớp đó chỏi ra. `hypr-theme` đổi cả bảy:
+
+| Lớp | Ảnh hưởng tới | Cách đổi |
+|---|---|---|
+| `gsettings org.gnome.desktop.interface` | GNOME + app GTK4/libadwaita | đặt `color-scheme`, `gtk-theme`, `icon-theme` |
+| `~/.config/gtk-3.0/settings.ini` | app GTK3 (nm-applet, blueman) | **sinh ra** từ `theme/settings.ini.in` |
+| `~/.config/gtk-4.0/gtk.css` | libadwaita (nó BỎ QUA `gtk-theme`) | symlink vào css gtk4 của theme |
+| waybar | thanh trạng thái | `@import "mau.css"` |
+| wofi | menu tìm ứng dụng | `@import "mau.css"` |
+| kitty | terminal (Mocha ⇄ Latte) | `include mau.conf`, nạp lại bằng SIGUSR1 |
+| mako | thông báo | `include=~/.config/mako/mau.conf`, `makoctl reload` |
+
+Cộng viền cửa sổ của chính Hyprland: `hyprland.lua` đọc `theme-preset` và lấy
+màu từ bảng `VIEN`.
+
+Mã màu **không** nằm trong các file cấu hình đó. Chúng chỉ gọi tên màu, còn mã
+màu ở `theme/gtk-sang.css` / `theme/gtk-toi.css` (dùng chung cho waybar + wofi),
+`theme/kitty-*.conf`, `theme/mako-*.conf`. `hypr-theme` chỉ trỏ lại symlink
+`<app>/mau.*`. Nhờ vậy không script nào phải `sed` vào file đang được git theo
+dõi — đổi theme không làm `git status` bẩn.
+
+### Theme GTK: còn thiếu bản sáng của WhiteSur
+
+Danh sách ứng viên trong `bin/hypr-theme` lấy **cái đầu tiên có thật trên máy**:
+
+- tối: `WhiteSur-Dark-solid` → `WhiteSur-Dark` → `adw-gtk3-dark` → `Adwaita-dark`
+- sáng: `WhiteSur-Light-solid` → `WhiteSur-Light` → `adw-gtk3` → `Adwaita`
+
+`~/.themes` hiện **chỉ có các bản Dark**, nên bên sáng đang rơi về `adw-gtk3`
+(sạch sẽ nhưng không phải dáng macOS). Muốn sáng cũng là WhiteSur thì cài thêm
+bản Light — installer của WhiteSur không có gói RPM, phải tự chạy:
+
+```bash
+git clone --depth 1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git /tmp/whitesur
+bash /tmp/whitesur/install.sh -c light -o solid -t default
+hypr-theme -r     # script tự thấy WhiteSur-Light-solid và dùng luôn
+```
+
+Máy đã có đủ `sassc`, `glib-compile-resources`, `xmllint` nên không cần cài gì thêm.
+
+### Lưu ý
+
+- App **GTK3 đang mở** (nm-applet, blueman) phải mở lại mới đổi theme. App
+  GTK4/libadwaita đổi ngay.
+- kitty đang mở đổi màu ngay (SIGUSR1), không cần mở terminal mới.
+- Lúc đăng nhập, `hyprland.lua` gọi `hypr-theme -r` vì **mako không nhớ gì** qua
+  các lần chạy, và phiên GNOME có thể đã đổi `gsettings` mất.
+
 ## 6. Màn hình ngoài
 
 Cắm vào là tự nhận, đặt bên phải, scale 1 (khối `hl.monitor{ output = "" }`).

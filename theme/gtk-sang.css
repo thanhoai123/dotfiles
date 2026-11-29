@@ -1,0 +1,20 @@
+/* ═══════════════════════════════════════════════════
+   Bảng màu GTK — SÁNG (macOS Sonoma light)
+   ═══════════════════════════════════════════════════
+   Cùng bộ tên với gtk-toi.css. Xem phần đầu file đó để biết cách dùng.
+
+   Ba màu báo hiệu KHÔNG phải bản dark soi gương: đỏ/cam/xanh của dark mode
+   (#ff453a, #ff9f0a, #30d158) đặt trên nền sáng thì tương phản tụt dưới ngưỡng
+   đọc được. Đây là bộ màu cho nền sáng của Apple, đậm hơn một bậc.
+   ═══════════════════════════════════════════════════ */
+@define-color bar       #f5f5f7;                   /* nền menu bar */
+@define-color surface   #ffffff;                   /* tooltip, menu khay, thẻ thông báo */
+@define-color hairline  rgba(0, 0, 0, 0.12);       /* sợi kẻ phân cách */
+@define-color text      #1d1d1f;
+@define-color dim       rgba(29, 29, 31, 0.55);    /* chữ mờ, icon không hoạt động */
+@define-color hover     rgba(0, 0, 0, 0.07);
+@define-color accent    #0860f2;                   /* xanh hệ thống giữ nguyên ở cả hai bên */
+@define-color on_accent #ffffff;                   /* chữ nằm trên nền accent */
+@define-color red       #d70015;
+@define-color orange    #b25000;
+@define-color green     #248a3d;

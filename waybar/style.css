@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════
-   Waybar — macOS (menu bar tối, nền đục)
+   Waybar — macOS (menu bar, nền đục)
    ═══════════════════════════════════════════════════
    Khác bản Catppuccin cũ ở ba điểm, đều là thứ làm nên dáng macOS:
      • MỘT dải liền sát mép trên, không phải từng "viên thuốc" rời nhau
@@ -9,16 +9,10 @@
    Tên class giữ nguyên như cũ để config.jsonc và hypr-im không phải sửa.
    ═══════════════════════════════════════════════════ */
 
-/* Bảng màu macOS Sonoma (dark) */
-@define-color bar      #1c1c1e;   /* nền menu bar */
-@define-color hairline rgba(255, 255, 255, 0.09);
-@define-color text     #f5f5f7;
-@define-color dim      rgba(245, 245, 247, 0.55);
-@define-color hover    rgba(255, 255, 255, 0.10);
-@define-color accent   #0860f2;   /* xanh hệ thống — đúng màu nhấn của WhiteSur */
-@define-color red      #ff453a;
-@define-color orange   #ff9f0a;
-@define-color green    #30d158;
+/* Bảng màu: mau.css là symlink do hypr-theme trỏ sang theme/gtk-toi.css hoặc
+   theme/gtk-sang.css. Mọi mã màu nằm ở đó, file này chỉ gọi tên. @import tính
+   đường dẫn theo file thật, tức ~/dotfiles/waybar/ — không phải ~/.config. */
+@import "mau.css";
 
 * {
   /* Inter gần SF Pro nhất; Nerd Font nằm sau để icon vẫn ra glyph */
@@ -66,11 +60,11 @@ window#waybar {
   background-color: @hover;
 }
 #workspaces button.active {
-  color: #ffffff;
+  color: @on_accent;
   background-color: @accent;
 }
 #workspaces button.urgent {
-  color: #ffffff;
+  color: @on_accent;
   background-color: @red;
 }
 
@@ -90,8 +84,8 @@ window#waybar.empty #window { color: transparent; }
 
 /* Bộ gõ — macOS hiện chữ đơn sắc; giữ nền nhạt để nhận ra bằng đuôi mắt */
 #custom-im         { color: @dim; }
-#custom-im.vi      { color: #ffffff; background-color: alpha(@accent, 0.85); }
-#custom-im.ja      { color: #ffffff; background-color: alpha(@orange, 0.85); }
+#custom-im.vi      { color: @on_accent; background-color: alpha(@accent, 0.85); }
+#custom-im.ja      { color: @on_accent; background-color: alpha(@orange, 0.85); }
 #custom-im.unknown { color: @orange; }
 #custom-im.off     { color: @dim; }
 
@@ -107,7 +101,7 @@ window#waybar.empty #window { color: transparent; }
 #tray > .passive { -gtk-icon-effect: dim; }
 #tray > .needs-attention { -gtk-icon-effect: highlight; }
 #tray menu {
-  background-color: #2c2c2e;
+  background-color: @surface;
   border: 1px solid @hairline;
   border-radius: 10px;
   padding: 4px;
@@ -115,7 +109,7 @@ window#waybar.empty #window { color: transparent; }
 
 /* Tooltip kiểu macOS: nền đục, bo tròn, viền chỉ một sợi */
 tooltip {
-  background-color: #2c2c2e;
+  background-color: @surface;
   border: 1px solid @hairline;
   border-radius: 10px;
 }

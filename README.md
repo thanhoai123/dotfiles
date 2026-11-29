@@ -17,7 +17,7 @@ cộng với hai môi trường desktop dùng song song trên Fedora 45: **GNOME
 | `waybar/` | Thanh trạng thái cho Hyprland | `~/.config/waybar` |
 | `wofi/` | Launcher cho Hyprland | `~/.config/wofi` |
 | `mako/` | Thông báo cho Hyprland | `~/.config/mako` |
-| `bin/` | `hypr-map`, `hypr-screen`, `hypr-audio` | `~/.local/bin/` |
+| `bin/` | `hypr-map`, `hypr-screen`, `hypr-audio`, `hypr-im`, `hypr-theme` | `~/.local/bin/` |
 | `fcitx5/` | Bộ gõ cho Hyprland (unikey + mozc) | `~/.config/fcitx5` |
 | `scripts/` | `wallpaper.sh` (đổi ảnh nền), `snapper-setup.sh` (snapshot btrfs) | |
 | `docs/` | Hướng dẫn phím tắt và cheat sheet (tiếng Việt) | |

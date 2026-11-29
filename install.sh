@@ -32,10 +32,8 @@ if [ "$(uname -s)" = "Linux" ]; then
   link "$DIR/wofi"   "$CFG/wofi"
   link "$DIR/mako"   "$CFG/mako"
 
-  # GTK3: duoi Hyprland khong co ai cap XSettings cho app Wayland, nen GTK3
-  # doc theme tu chinh file nay. Thieu no la nm-applet/blueman chay theme
-  # mac dinh. Trong phien GNOME thi gsettings thang the, file nay vo hai.
-  link "$DIR/gtk/settings.ini" "$CFG/gtk-3.0/settings.ini"
+  # GTK3 settings.ini KHONG symlink nua: hypr-theme SINH file do tu
+  # theme/settings.ini.in moi lan doi sang/toi (xem buoc "hypr-theme -r" duoi).
 
   # Script rieng cho Hyprland. Phai nam trong ~/.local/bin vi cac bind goi
   # bang duong dan tuyet doi; link chu khong copy de sua trong repo la an ngay.
@@ -51,9 +49,11 @@ if [ "$(uname -s)" = "Linux" ]; then
     link "$d" "$CFG/systemd/user/$(basename "$d")"
   done
 
-  # Theme macOS (WhiteSur). Chay cho CA hai phien: gsettings dung chung, con
-  # css gtk4 thi libadwaita doc bat ke dang o GNOME hay Hyprland.
-  echo "run    scripts/giao-dien.sh"; "$DIR/scripts/giao-dien.sh" > /dev/null
+  # Giao dien sang/toi. Chay cho CA hai phien: gsettings dung chung, con css
+  # gtk4 thi libadwaita doc bat ke dang o GNOME hay Hyprland. Buoc nay cung tao
+  # cac symlink mau.css / mau.conf ma waybar, wofi, kitty, mako doc -> phai
+  # chay sau khi symlink cac thu muc config o tren.
+  echo "run    bin/hypr-theme -r"; "$DIR/bin/hypr-theme" -r > /dev/null
 
   # Bo go: GNOME dung ibus (khai trong dconf, khong co file de symlink),
   # Hyprland dung fcitx5 (ibus khong implement zwp_input_method_v2 nen duoi

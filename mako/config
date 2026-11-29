@@ -3,10 +3,6 @@
 # Dáng macOS: thẻ bo tròn nhiều, KHÔNG viền màu, nằm góc trên phải, nền đục.
 # Viền chỉ là một sợi rất nhạt cho tách khỏi nền.
 font=Inter 11
-background-color=#2c2c2eff
-text-color=#f5f5f7
-border-color=#ffffff1a
-progress-color=over #0860f2
 border-size=1
 border-radius=14
 padding=14
@@ -15,15 +11,18 @@ default-timeout=6000
 anchor=top-right
 layer=overlay
 max-visible=5
-# Trước đây trỏ vào Papirus-Dark — bộ đó KHÔNG có trên máy, nên icon thông báo
-# bị rỗng. WhiteSur-dark là bộ icon macOS đã cài sẵn ở ~/.local/share/icons.
-icon-path=/home/thanhoai123/.local/share/icons/WhiteSur-dark
+
+# Màu + bộ icon nằm ở file được include dưới đây: mau.conf là symlink do
+# hypr-theme trỏ sang theme/mako-toi.conf hoặc theme/mako-sang.conf.
+# (Trước đây icon-path trỏ Papirus-Dark — bộ đó KHÔNG có trên máy nên icon
+# thông báo bị rỗng; giờ dùng WhiteSur-dark/light tuỳ theme.)
+# include phải nằm TRƯỚC các mục [urgency=...] dưới đây: sau một tiêu đề mục
+# thì mako tính các dòng tiếp theo là của mục đó.
+include=~/.config/mako/mau.conf
 
 [urgency=low]
-text-color=#f5f5f7b3
 default-timeout=4000
 
 [urgency=critical]
-border-color=#ff453aff
 border-size=2
 default-timeout=0

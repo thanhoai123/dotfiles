@@ -3,15 +3,21 @@
    ═══════════════════════════════════════════════════
    Spotlight: một khối bo tròn to, ô nhập liền mạch không viền, danh sách
    phẳng, dòng đang chọn tô xanh hệ thống. Không viền màu quanh cửa sổ.
+
+   Bảng màu: mau.css là symlink do hypr-theme trỏ sang theme/gtk-toi.css hoặc
+   theme/gtk-sang.css — cùng bộ tên màu với waybar. File này không ghi mã màu
+   nào, nên đổi sáng/tối không phải sửa ở đây.
    ═══════════════════════════════════════════════════ */
+@import "mau.css";
+
 window {
   margin: 0;
-  background-color: #1c1c1e;
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background-color: @bar;
+  border: 1px solid @hairline;
   border-radius: 14px;
   font-family: "Inter", "Cantarell", sans-serif;
   font-size: 14px;
-  color: #f5f5f7;
+  color: @text;
 }
 
 /* Ô tìm kiếm: liền với khối, chỉ phân cách bằng một sợi kẻ như Spotlight */
@@ -19,33 +25,33 @@ window {
   margin: 0;
   padding: 14px 18px;
   border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid @hairline;
   border-radius: 14px 14px 0 0;
   background-color: transparent;
-  color: #f5f5f7;
+  color: @text;
   font-size: 17px;
   font-weight: 400;
 }
 /* Chữ nhắc + kính lúp: ghim màu xám nhạt. Không ghim thì wofi lấy màu
    placeholder của theme GTK đang dùng và ra màu lạc tông. */
-#input image       { color: rgba(245, 245, 247, 0.45); }
-#input placeholder { color: rgba(245, 245, 247, 0.45); }
-#prompt            { color: rgba(245, 245, 247, 0.45); }
+#input image       { color: @dim; }
+#input placeholder { color: @dim; }
+#prompt            { color: @dim; }
 
 #outer-box { margin: 0; background-color: transparent; }
 #inner-box { margin: 6px; background-color: transparent; }
 #scroll     { margin: 0 4px; }
-#text       { margin: 0 10px; color: #f5f5f7; }
-#unselected { color: rgba(245, 245, 247, 0.75); }
+#text       { margin: 0 10px; color: @text; }
+#unselected { color: @text; }
 
 #entry {
   padding: 8px 10px;
   border-radius: 8px;
 }
 #entry:selected {
-  background-color: #0860f2;   /* đúng màu nhấn của WhiteSur */
+  background-color: @accent;
 }
 #entry:selected #text {
-  color: #ffffff;
+  color: @on_accent;
   font-weight: 500;
 }
