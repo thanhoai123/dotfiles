@@ -2,13 +2,3 @@
 *.bak.*
 *.bak
 *.bak-*
-# fcitx5 tự sinh lại, là binary, không cần theo dõi
-fcitx5/conf/cached_layouts
-
-# Symlink do hypr-theme tro sang bang mau trong theme/ (sang hay toi). Chung
-# PHAI nam canh file config vi @import cua GTK va include cua kitty tinh duong
-# dan tuong doi theo file that, ma file that nam trong repo nay.
-waybar/mau.css
-wofi/mau.css
-kitty/mau.conf
-mako/mau.conf

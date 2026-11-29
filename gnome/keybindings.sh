@@ -87,9 +87,13 @@ declare -a ten=(   "Terminal"   "Trinh duyet"                   "Quan ly tep" "C
 declare -a lenh=(  "kitty"      "flatpak run com.brave.Browser" "nautilus"    "$W pick"       "$W next"         )
 declare -a phim=(  "<Super>Return" "<Super>b"                   "<Super>e"    "<Super><Shift>w" "<Super><Control>w" )
 
+# Ten key la custom0..custom4. Truoc 2026-11-29 la hypr0..hypr4 (tu thoi dung
+# Hyprland); doi ten khi go Hyprland. Day chi la ten key trong dconf, khong
+# anh huong gi den phim tat -- nhung neu may nao con bo key hypr* cu thi phai
+# xoa bang tay: dconf reset -f /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/hypr0/
 danh_sach=""
 for i in "${!ten[@]}"; do
-    p="$root/hypr$i/"
+    p="$root/custom$i/"
     d="org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$p"
     gsettings set "$d" name    "${ten[$i]}"
     gsettings set "$d" command "${lenh[$i]}"

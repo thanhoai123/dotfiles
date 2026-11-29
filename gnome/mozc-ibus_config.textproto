@@ -1,8 +1,8 @@
 # Cấu hình engine mozc cho ibus (GNOME đọc file này qua
 # /usr/libexec/ibus-engine-mozc --xml). Symlink vào ~/.config/mozc/.
 #
-# layout = "jp" cho khớp layout nền (input-sources mở đầu bằng ('xkb','jp')
-# và Hyprland đặt kb_layout=jp). Để trống hay đặt khác là mỗi lần chuyển
+# layout = "jp" cho khớp layout nền (input-sources mở đầu bằng ('xkb','jp')).
+# Để trống hay đặt khác là mỗi lần chuyển
 # sang tiếng Nhật ibus lại đổi bàn phím vật lý, đúng thứ cần tránh.
 engines {
   name : "mozc-jp"

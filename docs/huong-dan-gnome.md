@@ -149,10 +149,32 @@ nhưng bỏ: `CTRL+SPACE` trùng với phím gợi ý code của IDE. Vì vậy
 | `SUPER + giữ chuột` kéo/đổi cỡ | Dùng `SUPER + CTRL + mũi tên`, hoặc kéo viền cửa sổ |
 | Focus sang màn hình bên | `SUPER + mũi tên` đi xuyên màn hình được, vì `enable-directional-focus-tiled-only = false` |
 | `hyprpicker` (lấy mã màu) | Chưa có thay thế. Cần thì cài `gcolor3` hoặc `gnome-screenshot` rồi đọc màu |
+| `hypr-theme` (đổi sáng/tối) | Cài đặt → Giao diện (xem dưới bảng) |
+| `hypr-im` (xoay bộ gõ) | `SUPER+SPACE`, hoặc `ibus-cycle` / `ibus-toggle` |
+
+Về `hypr-theme`: nó phải sửa **bảy** lớp cùng lúc vì dưới Hyprland không có thứ
+gì gọi là "chế độ tối của hệ thống" — mỗi thành phần tự giữ màu của nó. GNOME
+chỉ có một lớp, vì nó quản luôn gsettings và app GTK4 nghe theo; sáu lớp còn
+lại (waybar, wofi, kitty, mako, GTK3 `settings.ini`, css GTK4) hết thành phần
+nào cần đồng bộ. Theme **WhiteSur** vẫn nằm ở `~/.themes` và `~/.config/gtk-4.0`
+vẫn trỏ vào `WhiteSur-Dark-solid`; đổi theme GTK thì dùng GNOME Tweaks. Bảng màu
+kitty giờ nhúng thẳng trong `kitty/kitty.conf`.
 
 ## App đã gỡ cùng Hyprland (2026-11-29)
 
-Gỡ 76 gói nữa sau khi bỏ Hyprland, vì GNOME đã có sẵn thứ thay thế:
+Hyprland bị gỡ, khôi phục, rồi **gỡ hẳn lần cuối** trong cùng ngày 2026-11-29.
+Lần cuối gỡ nốt bản thân compositor và mọi thứ chỉ nó dùng:
+
+```text
+hyprland hyprland-uwsm hyprpaper hyprlock hypridle hyprsunset hyprpicker
+hyprshot hyprpolkitagent xdg-desktop-portal-hyprland
+hyprcursor hyprgraphics hyprlang hyprtoolkit hyprutils hyprwire aquamarine
+uwsm waybar wofi mako cliphist fcitx5*
+```
+
+Giữ `wl-clipboard` (Neovim dùng để copy ra ngoài) và `kitty`.
+
+Trước đó đã gỡ 76 gói, vì GNOME có sẵn thứ thay thế:
 
 | Đã gỡ | GNOME dùng gì thay |
 |---|---|

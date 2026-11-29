@@ -26,52 +26,6 @@ link "$DIR/kitty"                             "$CFG/kitty"
 
 # Phan chi danh cho Linux. Tren macOS thi bo qua.
 if [ "$(uname -s)" = "Linux" ]; then
-  # Hyprland: symlink nhu binh thuong (Hyprland doc file config, khac GNOME).
-  link "$DIR/hypr"   "$CFG/hypr"
-  link "$DIR/waybar" "$CFG/waybar"
-  link "$DIR/wofi"   "$CFG/wofi"
-  link "$DIR/mako"   "$CFG/mako"
-
-  # GTK3 settings.ini KHONG symlink nua: hypr-theme SINH file do tu
-  # theme/settings.ini.in moi lan doi sang/toi (xem buoc "hypr-theme -r" duoi).
-
-  # Script rieng cho Hyprland. Phai nam trong ~/.local/bin vi cac bind goi
-  # bang duong dan tuyet doi; link chu khong copy de sua trong repo la an ngay.
-  mkdir -p "$HOME/.local/bin"
-  for f in "$DIR"/bin/*; do
-    link "$f" "$HOME/.local/bin/$(basename "$f")"
-  done
-
-  # Drop-in cho unit systemd user. Hien co 1 cai: xoa trang thai failed con
-  # sot tu phien truoc (portal/hyprpolkitagent chet luc logout) truoc khi
-  # fumon quet, neu khong thi moi lan login bi bao "Failed unit detected".
-  for d in "$DIR"/systemd/user/*.service.d; do
-    link "$d" "$CFG/systemd/user/$(basename "$d")"
-  done
-
-  # Giao dien sang/toi. Chay cho CA hai phien: gsettings dung chung, con css
-  # gtk4 thi libadwaita doc bat ke dang o GNOME hay Hyprland. Buoc nay cung tao
-  # cac symlink mau.css / mau.conf ma waybar, wofi, kitty, mako doc -> phai
-  # chay sau khi symlink cac thu muc config o tren.
-  echo "run    bin/hypr-theme -r"; "$DIR/bin/hypr-theme" -r > /dev/null
-
-  # Session Hyprland (Caelestia) — chi phan RIENG cua minh. Ban than config
-  # cua caelestia nam o ~/.config/hypr-caelestia va do
-  # scripts/caelestia-setup.sh dung (khong symlink tu repo: do la code
-  # upstream, moi lan cap nhat lai copy + va lai).
-  if [ -d "$CFG/hypr-caelestia" ]; then
-    link "$DIR/caelestia/hypr-vars.lua" "$CFG/caelestia/hypr-vars.lua"
-    link "$DIR/caelestia/hypr-user.lua" "$CFG/caelestia/hypr-user.lua"
-  else
-    echo "skip   caelestia (chua cai — chay scripts/caelestia-setup.sh)"
-  fi
-
-  # Bo go: GNOME dung ibus (khai trong dconf, khong co file de symlink),
-  # Hyprland dung fcitx5 (ibus khong implement zwp_input_method_v2 nen duoi
-  # Hyprland chi go duoc trong app GTK/Qt). Hai ben doc lap nhau.
-  # fcitx5 ghi nguoc lai thu muc nay khi doi cau hinh -> symlink ca thu muc.
-  link "$DIR/fcitx5" "$CFG/fcitx5"
-
   # Ban phim la JIS, nhung engine cua ibus khai layout rieng va keo nguoc ve
   # US moi lan doi kieu go. Hai file duoi ghim ca hai engine ve jp.
   # Chi symlink 1 file cho mozc: thu muc mozc con chua database nhi phan.

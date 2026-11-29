@@ -2,9 +2,10 @@
 # ╔══════════════════════════════════════════════════════════════════════╗
 # ║  bo-go.sh — GNOME: một layout JIS duy nhất cho mọi kiểu gõ           ║
 # ╚══════════════════════════════════════════════════════════════════════╝
-# Chạy lại được nhiều lần. Phía Hyprland đã lo ở hypr/hyprland.lua
-# (kb_layout=jp) và fcitx5 (Default Layout=jp, IM keyboard-jp) — file này
-# CHỈ cho GNOME, vì GNOME không đọc file config: mọi thứ trong dconf.
+# Chạy lại được nhiều lần. GNOME không đọc file config — mọi thứ trong dconf,
+# nên phải CHẠY script chứ không symlink được.
+# (Trước 2026-11-29 còn một bản song song cho Hyprland: kb_layout=jp trong
+# hyprland.lua + fcitx5. Đã gỡ cùng Hyprland; giờ chỉ còn GNOME + ibus.)
 #
 # Bàn phím vật lý là JIS. Trên GNOME, layout đi THEO input source đang
 # chọn, nên có ba chỗ âm thầm kéo về US; cả ba phải khớp jp:
@@ -33,8 +34,8 @@ gsettings reset $IS mru-sources
 gsettings set $IS xkb-options "@as []"
 
 echo "── Trạng thái bộ gõ dùng chung cho mọi cửa sổ ──"
-# Khớp với fcitx5 bên Hyprland (ShareInputState=All): đổi kiểu gõ một lần,
-# mọi cửa sổ theo hết, không phải bật lại từng app.
+# Đổi kiểu gõ một lần là mọi cửa sổ theo hết, không phải bật lại từng app.
+# (Tương đương ShareInputState=All của fcitx5 thời Hyprland.)
 gsettings set $IS per-window false
 
 echo "── Nạp lại cache engine của ibus ──"
