@@ -26,9 +26,24 @@ link "$DIR/kitty"                             "$CFG/kitty"
 
 # Phan chi danh cho Linux. Tren macOS thi bo qua.
 if [ "$(uname -s)" = "Linux" ]; then
-  # Bo go Viet/Nhat tren GNOME dung ibus (ibus-bamboo + ibus-mozc), khai trong
-  # org.gnome.desktop.input-sources chu khong phai file config -> khong symlink
-  # gi ca. fcitx5 da go ngay 2026-11-29.
+  # Hyprland: symlink nhu binh thuong (Hyprland doc file config, khac GNOME).
+  link "$DIR/hypr"   "$CFG/hypr"
+  link "$DIR/waybar" "$CFG/waybar"
+  link "$DIR/wofi"   "$CFG/wofi"
+  link "$DIR/mako"   "$CFG/mako"
+
+  # Script rieng cho Hyprland. Phai nam trong ~/.local/bin vi cac bind goi
+  # bang duong dan tuyet doi; link chu khong copy de sua trong repo la an ngay.
+  mkdir -p "$HOME/.local/bin"
+  for f in "$DIR"/bin/*; do
+    link "$f" "$HOME/.local/bin/$(basename "$f")"
+  done
+
+  # Bo go: GNOME dung ibus (khai trong dconf, khong co file de symlink),
+  # Hyprland dung fcitx5 (ibus khong implement zwp_input_method_v2 nen duoi
+  # Hyprland chi go duoc trong app GTK/Qt). Hai ben doc lap nhau.
+  # fcitx5 ghi nguoc lai thu muc nay khi doi cau hinh -> symlink ca thu muc.
+  link "$DIR/fcitx5" "$CFG/fcitx5"
 
   # GNOME khong doc file config: moi thu nam trong dconf. Nen thay vi symlink
   # thi phai CHAY script de nap vao. Chay duoc nhieu lan, khong nhan doi.

@@ -1,6 +1,8 @@
 # dotfiles
 
-Cấu hình cho bộ công cụ làm việc trong terminal: **tmux + Neovim (LazyVim) + lazygit**.
+Cấu hình cho bộ công cụ làm việc trong terminal: **tmux + Neovim (LazyVim) + lazygit**,
+cộng với hai môi trường desktop dùng song song trên Fedora 45: **GNOME** và
+**Hyprland**. Chọn cái nào ở màn hình đăng nhập GDM (bánh răng góc dưới phải).
 
 ## Có gì trong repo
 
@@ -11,6 +13,12 @@ Cấu hình cho bộ công cụ làm việc trong terminal: **tmux + Neovim (Laz
 | `markdownlint/` | Tắt các luật markdownlint gây ồn | `~/.markdownlint-cli2.yaml` |
 | `kitty/` | Terminal, theme Catppuccin Mocha | `~/.config/kitty` |
 | `gnome/` | Phím tắt GNOME + Tiling Shell (chạy script, xem mục dưới) | dconf |
+| `hypr/` | Hyprland (`hyprland.lua`) + hyprlock + hypridle + hyprpaper | `~/.config/hypr` |
+| `waybar/` | Thanh trạng thái cho Hyprland | `~/.config/waybar` |
+| `wofi/` | Launcher cho Hyprland | `~/.config/wofi` |
+| `mako/` | Thông báo cho Hyprland | `~/.config/mako` |
+| `bin/` | `hypr-map`, `hypr-screen`, `hypr-audio` | `~/.local/bin/` |
+| `fcitx5/` | Bộ gõ cho Hyprland (unikey + mozc) | `~/.config/fcitx5` |
 | `scripts/` | `wallpaper.sh` (đổi ảnh nền) | |
 | `docs/` | Hướng dẫn phím tắt và cheat sheet (tiếng Việt) | |
 
@@ -91,6 +99,38 @@ Bảng đầy đủ kèm lý do từng lựa chọn:
 - Một Nerd Font cho terminal. Fedora không đóng gói JetBrainsMono Nerd Font — tải
   từ [ryanoasis/nerd-fonts](https://github.com/ryanoasis/nerd-fonts/releases),
   giải nén vào `~/.local/share/fonts/`, rồi `fc-cache -f`.
+
+## Hyprland (chỉ Linux)
+
+Bộ này từng bị gỡ khi chuyển sang GNOME, **khôi phục ngày 2026-11-29** từ commit
+`35cd911`. Giờ chạy song song với GNOME, không thay thế nhau.
+
+`install.sh` symlink `hypr/ waybar/ wofi/ mako/ fcitx5/` và link các script trong
+`bin/` vào `~/.local/bin`.
+
+> **Bài học:** ba script `hypr-map` / `hypr-screen` / `hypr-audio` trước đây chỉ
+> nằm ở `~/.local/bin`, **không** trong repo — nên lúc gỡ Hyprland là mất sạch,
+> phải dựng lại từ transcript. Nay chúng nằm trong `bin/`. Đừng để script ngoài
+> repo nữa.
+
+### Phím tắt
+
+Khác GNOME ở chỗ Hyprland tự xếp cửa sổ sẵn (dwindle) và có workspace đặc biệt.
+Bảng đầy đủ: [`docs/huong-dan-hyprland.md`](docs/huong-dan-hyprland.md), trong đó
+có cả cách cài lại từ đầu (bật COPR + danh sách gói).
+
+Kiểm tra config **trước khi đăng xuất**, nếu không sẽ đăng nhập vào màn hình đen:
+
+```bash
+Hyprland --verify-config
+```
+
+### Bộ gõ khác GNOME
+
+Hyprland dùng **fcitx5** (unikey + mozc), GNOME dùng **ibus** (bamboo + mozc).
+Không phải thích thế: ibus không implement `zwp_input_method_v2` nên dưới
+Hyprland chỉ gõ được trong app GTK/Qt, còn kitty và app Flatpak thì không. Hai
+bên độc lập, cài cùng lúc không đụng nhau.
 
 ## Ghi chú
 
