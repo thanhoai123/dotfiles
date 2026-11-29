@@ -13,7 +13,7 @@ set -euo pipefail
 
 SIGNAL="RTMIN+8"   # khớp "signal": 8 của module custom/im trong waybar
 
-usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; }
 
 bao_waybar() { pkill -"$SIGNAL" waybar 2>/dev/null || true; }
 
