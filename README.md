@@ -19,7 +19,7 @@ cộng với hai môi trường desktop dùng song song trên Fedora 45: **GNOME
 | `mako/` | Thông báo cho Hyprland | `~/.config/mako` |
 | `bin/` | `hypr-map`, `hypr-screen`, `hypr-audio` | `~/.local/bin/` |
 | `fcitx5/` | Bộ gõ cho Hyprland (unikey + mozc) | `~/.config/fcitx5` |
-| `scripts/` | `wallpaper.sh` (đổi ảnh nền) | |
+| `scripts/` | `wallpaper.sh` (đổi ảnh nền), `snapper-setup.sh` (snapshot btrfs) | |
 | `docs/` | Hướng dẫn phím tắt và cheat sheet (tiếng Việt) | |
 
 ## Dùng
@@ -131,6 +131,24 @@ Hyprland dùng **fcitx5** (unikey + mozc), GNOME dùng **ibus** (bamboo + mozc).
 Không phải thích thế: ibus không implement `zwp_input_method_v2` nên dưới
 Hyprland chỉ gõ được trong app GTK/Qt, còn kitty và app Flatpak thì không. Hai
 bên độc lập, cài cùng lúc không đụng nhau.
+
+## Snapshot btrfs (chỉ Linux)
+
+```bash
+sudo bash ~/dotfiles/scripts/snapper-setup.sh
+```
+
+Chụp snapshot theo giờ cho `/` và `/home`, cộng với snapshot pre/post quanh mỗi
+giao dịch `dnf`. Lỡ xoá file thì `cp` lại từ `/home/.snapshots/<N>/snapshot/`.
+
+> **Bài học:** snapper đã cài từ tháng 10 nhưng **chưa bao giờ tạo config**, nên
+> lúc cần khôi phục thì không có snapshot nào. Cài gói là chưa đủ — phải tạo
+> config **và** bật `snapper-timeline.timer`.
+
+Lưu ý snapshot nằm trên cùng ổ đĩa nên **không thay thế bản sao lưu**: nó chống
+xoá nhầm và cập nhật hỏng, không chống hỏng ổ cứng.
+
+Chi tiết: [`docs/huong-dan-snapper.md`](docs/huong-dan-snapper.md).
 
 ## Ghi chú
 
