@@ -24,17 +24,22 @@ link "$DIR/tmux/tmux.conf"                    "$HOME/.tmux.conf"
 link "$DIR/markdownlint/markdownlint-cli2.yaml" "$HOME/.markdownlint-cli2.yaml"
 link "$DIR/alacritty"                         "$CFG/alacritty"
 
-# Hyprland va cac thanh phan Wayland chi danh cho Linux. Tren macOS thi bo qua.
+# Phan chi danh cho Linux. Tren macOS thi bo qua.
 if [ "$(uname -s)" = "Linux" ]; then
-  link "$DIR/hypr"   "$CFG/hypr"
-  link "$DIR/waybar" "$CFG/waybar"
-  link "$DIR/wofi"   "$CFG/wofi"
-  link "$DIR/mako"   "$CFG/mako"
   # Bo go Viet/Nhat: fcitx5 ghi nguoc lai thu muc nay khi doi cau hinh,
   # nen symlink ca thu muc de moi thay doi deu nam trong repo.
   link "$DIR/fcitx5" "$CFG/fcitx5"
+
+  # GNOME khong doc file config: moi thu nam trong dconf. Nen thay vi symlink
+  # thi phai CHAY script de nap vao. Chay duoc nhieu lan, khong nhan doi.
+  if [ "${XDG_CURRENT_DESKTOP:-}" = "GNOME" ]; then
+    echo "run    gnome/keybindings.sh"; "$DIR/gnome/keybindings.sh" >/dev/null
+    echo "run    gnome/tiling.sh";      "$DIR/gnome/tiling.sh"      >/dev/null
+  else
+    echo "skip   cau hinh GNOME (khong o trong phien GNOME)"
+  fi
 else
-  echo "skip   cau hinh Hyprland (chi chay tren Linux)"
+  echo "skip   fcitx5 va GNOME (chi chay tren Linux)"
 fi
 
 echo "Xong. Mo nvim lan dau de LazyVim tu cai plugin."

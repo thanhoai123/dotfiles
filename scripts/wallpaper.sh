@@ -1,84 +1,76 @@
 #!/usr/bin/env bash
 # ═══════════════════════════════════════════════════════════════════════
-#  Đổi ảnh nền Hyprland (hyprpaper 0.8+)
+#  Đổi ảnh nền GNOME
 #
-#    wallpaper.sh pick     chọn ảnh bằng wofi, có xem trước   SUPER+SHIFT+W
 #    wallpaper.sh next     ảnh kế tiếp                        SUPER+CTRL+W
 #    wallpaper.sh prev     ảnh trước đó
 #    wallpaper.sh random   ảnh ngẫu nhiên
 #    wallpaper.sh set <ảnh>
-#    wallpaper.sh init     dùng lúc khởi động, trước khi chạy hyprpaper
+#    wallpaper.sh pick     mở trang Giao diện của Cài đặt      SUPER+SHIFT+W
 #
-#  Ảnh đang dùng được nhớ bằng symlink ~/.local/state/hyprpaper/current —
-#  hyprpaper.conf trỏ vào symlink đó, nên đăng nhập lại vẫn đúng ảnh.
-#  Lệnh IPC của hyprpaper KHÔNG ghi vào config, tự nó không nhớ gì cả.
+#  GNOME nhớ ảnh nền giúp mình (trong dconf), nên script này KHÔNG cần
+#  symlink trạng thái như bản hyprpaper cũ. Vị trí hiện tại suy ra bằng cách
+#  tìm ảnh đang đặt trong danh sách đã sắp thứ tự.
+#
+#  Đặt cả 3 khoá: nền sáng, nền tối và màn hình khoá — nếu chỉ đặt một cái
+#  thì đổi sang chủ đề tối là ảnh nhảy về cũ.
 # ═══════════════════════════════════════════════════════════════════════
 set -euo pipefail
 
 DIR="${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
-STATE_DIR="$HOME/.local/state/hyprpaper"
-LINK="$STATE_DIR/current"
+BG=org.gnome.desktop.background
+LOCK=org.gnome.desktop.screensaver
 
-msg() { command -v notify-send >/dev/null 2>&1 && notify-send -a "Ảnh nền" -t 2500 "$1" "${2:-}" || true; }
+[[ -d "$DIR" ]] || { echo "Không có thư mục ảnh: $DIR" >&2; exit 1; }
 
-list() {
-  find -L "$DIR" -maxdepth 2 -type f \
+# Danh sách ảnh, sắp thứ tự cho ổn định giữa các lần chạy.
+mapfile -t anh < <(find "$DIR" -maxdepth 1 -type f \
     \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \
-       -o -iname '*.webp' -o -iname '*.bmp' \) 2>/dev/null | LC_ALL=C sort
+       -o -iname '*.webp' -o -iname '*.jxl' \) | sort)
+(( ${#anh[@]} )) || { echo "Không tìm thấy ảnh nào trong $DIR" >&2; exit 1; }
+
+dat() {  # dat <đường dẫn ảnh>
+    local uri="file://$1"
+    gsettings set $BG   picture-uri      "$uri"
+    gsettings set $BG   picture-uri-dark "$uri"
+    gsettings set $LOCK picture-uri      "$uri"
+    command -v notify-send >/dev/null && \
+        notify-send -i "$1" -t 2000 "Ảnh nền" "$(basename "$1")" || true
 }
 
-current() { readlink -f "$LINK" 2>/dev/null || true; }
-
-apply() {
-  local img; img="$(readlink -f "$1" 2>/dev/null || true)"
-  [ -n "$img" ] && [ -f "$img" ] || { msg "Không mở được ảnh" "${1:-}"; exit 1; }
-  mkdir -p "$STATE_DIR"
-  ln -sfn "$img" "$LINK"
-  # Gửi ĐƯỜNG DẪN THẬT, không gửi symlink: hyprpaper nhận diện ảnh theo đường
-  # dẫn, đưa đi đưa lại cùng một symlink thì nó tưởng ảnh không đổi.
-  hyprctl hyprpaper wallpaper ",$img" >/dev/null 2>&1 || true
-  msg "$(basename "$img")"
+vi_tri_hien_tai() {  # in ra chỉ số ảnh đang dùng, hoặc -1
+    local cur; cur="$(gsettings get $BG picture-uri)"
+    cur="${cur#\'file://}"; cur="${cur%\'}"
+    local i
+    for i in "${!anh[@]}"; do
+        [[ "${anh[$i]}" == "$cur" ]] && { echo "$i"; return; }
+    done
+    echo -1
 }
 
-step() {
-  local dir="$1" cur i=-1 n
-  mapfile -t all < <(list)
-  [ "${#all[@]}" -gt 0 ] || { msg "Thư mục ảnh trống" "$DIR"; exit 1; }
-  cur="$(current)"
-  for n in "${!all[@]}"; do [ "${all[$n]}" = "$cur" ] && { i=$n; break; }; done
-  apply "${all[$(( (i + dir + ${#all[@]}) % ${#all[@]} ))]}"
-}
-
-pick() {
-  local sel f entries=""
-  mapfile -t all < <(list)
-  [ "${#all[@]}" -gt 0 ] || { msg "Thư mục ảnh trống" "$DIR"; exit 1; }
-  for f in "${all[@]}"; do entries+="img:$f:text:$(basename "$f")"$'\n'; done
-  sel="$(printf '%s' "$entries" | wofi --dmenu --allow-images --no-actions \
-          --prompt "Ảnh nền" --width 980 --height 660 --columns 3 \
-          --define image_size=170 --define dmenu-parse_action=true)" || exit 0
-  [ -n "$sel" ] || exit 0
-  sel="${sel##*:text:}"   # phòng trường hợp wofi trả về cả escape img:...
-  for f in "${all[@]}"; do
-    [ "$(basename "$f")" = "$sel" ] && { apply "$f"; return; }
-  done
-  msg "Không khớp ảnh nào" "$sel"
-}
-
-case "${1:-pick}" in
-  pick)   pick ;;
-  next)   step 1 ;;
-  prev)   step -1 ;;
-  random) mapfile -t all < <(list)
-          [ "${#all[@]}" -gt 0 ] || { msg "Thư mục ảnh trống" "$DIR"; exit 1; }
-          apply "${all[$((RANDOM % ${#all[@]}))]}" ;;
-  set)    apply "${2:?cần đường dẫn ảnh}" ;;
-  init)   # chạy trước hyprpaper: nếu chưa có lựa chọn nào thì lấy ảnh đầu tiên
-          if [ ! -f "$LINK" ]; then
-            mapfile -t all < <(list)
-            [ "${#all[@]}" -gt 0 ] || exit 0
-            mkdir -p "$STATE_DIR"; ln -sfn "${all[0]}" "$LINK"
-          fi ;;
-  list)   list ;;
-  *)      sed -n '3,16p' "$0"; exit 1 ;;
+case "${1:-next}" in
+    next)
+        i=$(vi_tri_hien_tai)
+        dat "${anh[$(( (i + 1) % ${#anh[@]} ))]}"
+        ;;
+    prev)
+        i=$(vi_tri_hien_tai)
+        (( i < 0 )) && i=0
+        dat "${anh[$(( (i - 1 + ${#anh[@]}) % ${#anh[@]} ))]}"
+        ;;
+    random)
+        dat "${anh[$(( RANDOM % ${#anh[@]} ))]}"
+        ;;
+    set)
+        [[ -f "${2:-}" ]] || { echo "Dùng: wallpaper.sh set <ảnh>" >&2; exit 1; }
+        dat "$(realpath "$2")"
+        ;;
+    pick)
+        # GNOME có sẵn trang chọn ảnh nền kèm xem trước — dùng luôn, khỏi
+        # dựng lại picker như hồi còn wofi.
+        gnome-control-center background &
+        ;;
+    *)
+        sed -n '3,12p' "$0" >&2; exit 1
+        ;;
 esac
