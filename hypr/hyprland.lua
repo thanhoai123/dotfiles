@@ -126,6 +126,38 @@ end
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 
 
+-- ── GIAO DIỆN SÁNG / TỐI ───────────────────────────────────────
+-- Cùng cách làm như bố trí màn hình: tên preset nằm ở ~/.config/hypr/theme-preset,
+-- đổi bằng SUPER + SHIFT + T (hoặc `hypr-theme sang|toi`), script ghi file rồi
+-- gọi `hyprctl reload` để file này đọc lại. Ở đây CHỈ có màu viền cửa sổ; màu
+-- của waybar/wofi/kitty/mako/GTK do hypr-theme lo, xem bin/hypr-theme.
+local function doc_theme()
+    local f = io.open(HOME .. "/.config/hypr/theme-preset", "r")
+    if not f then return "toi" end
+    local ten = (f:read("*l") or ""):gsub("%s+", "")
+    f:close()
+    if ten == "sang" then return "sang" end
+    return "toi"
+end
+
+local THEME = doc_theme()
+
+-- Viền cửa sổ phải đổi theo: gradient tím-xanh của Mocha đặt trên nền sáng thì
+-- gần như không thấy, còn viền xám đậm của bản tối thì nhìn như bẩn.
+local VIEN = {
+    toi = {
+        active   = { colors = { "rgba(cba6f7ee)", "rgba(89b4faee)" }, angle = 45 },  -- Mocha: mauve -> blue
+        inactive = "rgba(45475aaa)",
+        shadow   = "rgba(11111baa)",
+    },
+    sang = {
+        active   = { colors = { "rgba(1e66f5ee)", "rgba(7287fdee)" }, angle = 45 },  -- Latte: blue -> lavender
+        inactive = "rgba(bcc0ccaa)",
+        shadow   = "rgba(9ca0b055)",
+    },
+}
+
+
 -- ── BIẾN MÔI TRƯỜNG ────────────────────────────────────────────
 -- PATH: thêm ~/.local/bin và ~/bin (GDM không source ~/.bash_profile)
 hl.env("PATH", HOME .. "/.local/bin:" .. HOME .. "/bin:/usr/local/bin:/usr/bin")
@@ -179,6 +211,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("nm-applet --indicator")                  -- wifi ở khay
     hl.exec_cmd("blueman-applet")                         -- bluetooth ở khay
     hl.exec_cmd("/usr/libexec/gsd-xsettings")             -- đồng bộ theme GTK
+    -- Áp lại preset sáng/tối: mako KHÔNG nhớ gì qua các lần chạy, và gsettings
+    -- có thể bị phiên GNOME đổi mất. -r là không gọi hyprctl reload (config
+    -- vừa nạp xong rồi, reload ở đây là nạp hai lần vô ích).
+    hl.exec_cmd(BIN .. "hypr-theme -r")
     hl.exec_cmd("wl-paste --watch cliphist store")        -- lịch sử clipboard
 end)
 
@@ -206,12 +242,57 @@ hl.config({
     },
 })
 
--- Quẹt 3 ngón đổi workspace
+-- ── CỬ CHỈ TRACKPAD ────────────────────────────────────────────
 -- (0.57 bỏ gestures:workspace_swipe, thay bằng hl.gesture)
+-- direction chỉ nhận CẢ TRỤC: horizontal/horiz, vertical, swipe,
+-- pinch, pinchin/zoomin, pinchout/zoomout. Không tách được lên/xuống
+-- riêng, nên mỗi (fingers, direction) chỉ gán được 1 action.
+
+-- Cảm giác quẹt (touchpad Surface nhạy nên rút ngắn khoảng quẹt)
+hl.config({
+    gestures = {
+        workspace_swipe_distance   = 200,
+        workspace_swipe_create_new = false,  -- đừng sinh workspace rỗng khi quẹt quá
+        workspace_swipe_forever    = true,   -- quẹt tiếp không cần nhấc tay
+    },
+})
+
+-- 3 ngón ngang: đổi workspace
 hl.gesture({
     fingers   = 3,
     direction = "horizontal",
     action    = "workspace",
+})
+
+-- 4 ngón dọc: toggle fullscreen cửa sổ đang focus
+hl.gesture({
+    fingers   = 4,
+    direction = "vertical",
+    action    = "fullscreen",
+})
+
+-- 4 ngón ngang: mở/đóng special workspace (scratchpad)
+hl.gesture({
+    fingers        = 4,
+    direction      = "horizontal",
+    action         = "special",
+    workspace_name = "magic",
+})
+
+-- SUPER + 2 ngón quẹt: di chuyển cửa sổ floating
+hl.gesture({
+    fingers   = 2,
+    direction = "swipe",
+    mods      = "SUPER",
+    action    = "move",
+})
+
+-- SUPER + 2 ngón pinch: resize cửa sổ floating
+hl.gesture({
+    fingers   = 2,
+    direction = "pinch",
+    mods      = "SUPER",
+    action    = "resize",
 })
 
 
@@ -222,10 +303,10 @@ hl.config({
         gaps_out    = 8,
         border_size = 2,
 
-        -- Catppuccin Mocha: mauve -> blue
+        -- Màu theo preset sáng/tối (bảng VIEN ở phần GIAO DIỆN SÁNG / TỐI trên)
         col = {
-            active_border   = { colors = { "rgba(cba6f7ee)", "rgba(89b4faee)" }, angle = 45 },
-            inactive_border = "rgba(45475aaa)",
+            active_border   = VIEN[THEME].active,
+            inactive_border = VIEN[THEME].inactive,
         },
 
         resize_on_border = true,
@@ -250,7 +331,7 @@ hl.config({
             enabled      = true,
             range        = 12,
             render_power = 3,
-            color        = "rgba(11111baa)",
+            color        = VIEN[THEME].shadow,
         },
     },
 
@@ -402,6 +483,9 @@ hl.bind(mod .. " + CTRL + period",  hl.dsp.workspace.move({ monitor = "+1" }))
 
 -- Đổi BỐ TRÍ màn hình (trên / phải / trái / chỉ một màn / soi gương)
 hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd(BIN .. "hypr-screen"))
+
+-- Đổi GIAO DIỆN sáng / tối (~/.local/bin/hypr-theme)
+hl.bind(mod .. " + SHIFT + T", hl.dsp.exec_cmd(BIN .. "hypr-theme -t"))
 
 -- Bản đồ cửa sổ: app nào đang ở màn hình / workspace nào (~/.local/bin/hypr-map)
 hl.bind(mod .. " + TAB",        hl.dsp.exec_cmd(BIN .. "hypr-map -s"))        -- chọn & nhảy tới
