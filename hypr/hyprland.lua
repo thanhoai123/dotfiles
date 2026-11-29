@@ -186,7 +186,11 @@ end)
 -- ── NHẬP LIỆU ──────────────────────────────────────────────────
 hl.config({
     input = {
+        -- Mot layout duy nhat cho moi ngon ngu: ban phim vat ly luon la US QWERTY
+        -- (bo go tieng Viet/Nhat chay qua fcitx5, khong doi layout xkb)
         kb_layout    = "us",
+        kb_variant   = "",
+        kb_options   = "",
         follow_mouse = 1,
         sensitivity  = 0,
 

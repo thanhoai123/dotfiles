@@ -34,8 +34,8 @@ TogglePreedit=
 [Behavior]
 # Bat bo go ngay khi khoi dong (khong, de mac dinh la tieng Anh)
 ActiveByDefault=False
-# Nho trang thai bo go theo tung cua so
-ShareInputState=No
+# Dung chung trang thai bo go cho moi cua so (khong reset ve English)
+ShareInputState=All
 # Hien preedit trong ung dung
 PreeditEnabledByDefault=True
 ShowInputMethodInformation=True
@@ -43,4 +43,5 @@ ShowInputMethodInformationWhenFocusIn=False
 CompactInputMethodInformation=True
 ShowFirstInputMethodInformation=True
 DefaultPageSize=5
+# De False: tren Wayland, Hyprland quan ly xkb; khong cho fcitx5 ghi de layout
 OverrideXkbOption=False
