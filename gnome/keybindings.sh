@@ -10,7 +10,8 @@
 # Forge lo — xem forge.sh cạnh file này.
 #
 # Phần KHÁC Hyprland, cố ý:
-#   • Đổi bộ gõ chuyển sang Ctrl+Space, nhường Super+Space cho ô tìm app.
+#   • Tìm app bấm SUPER lẻ (Overview) thay vì Super+Space, để Super+Space giữ
+#     nguyên việc đổi bộ gõ như mặc định GNOME.
 #   • Không còn "special workspace" (SUPER+S) — GNOME không có khái niệm này.
 #   • Chọn nguồn âm thanh / bố trí màn hình: GNOME có sẵn, không cần script.
 set -euo pipefail
@@ -37,16 +38,20 @@ gsettings set $wm close            "['<Super>w', '<Alt>F4']"
 gsettings set $wm toggle-fullscreen "['<Super>f']"
 gsettings set $wm toggle-maximized  "['<Super><Shift>f']"
 
-echo "── Tìm app: Super+Space ──"
-gsettings set $shell toggle-overview "['<Super>space']"
+echo "── Tìm app: bấm SUPER lẻ ──"
+# Không bind Super+Space: phím đó để cho bộ gõ (xem mục dưới). GNOME mở
+# Overview khi bấm SUPER lẻ nhờ `overlay-key`, gõ tiếp là tìm app luôn.
+gsettings set org.gnome.mutter overlay-key "'Super'"
+gsettings set $shell toggle-overview "[]"
 # Super+V bên GNOME là khay thông báo; Hyprland dùng cho cửa sổ nổi -> nhường
 # cho Forge, đẩy khay thông báo sang Super+N.
 gsettings set $shell toggle-message-tray "['<Super>n']"
 gsettings set $shell toggle-quick-settings "['<Super>s', '<Super><Shift>a']"
 
-echo "── Bộ gõ: Ctrl+Space (nhường Super+Space) ──"
-gsettings set $wm switch-input-source          "['<Control>space']"
-gsettings set $wm switch-input-source-backward "['<Control><Shift>space']"
+echo "── Bộ gõ: Super+Space ──"
+# KHÔNG dùng Ctrl+Space: phím đó trùng với gợi ý code của IDE.
+gsettings set $wm switch-input-source          "['<Super>space']"
+gsettings set $wm switch-input-source-backward "['<Super><Shift>space']"
 
 echo "── Đa màn hình: ném cửa sổ sang màn khác ──"
 gsettings set $wm move-to-monitor-left  "['<Super><Shift><Alt>Left']"

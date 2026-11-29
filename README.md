@@ -56,7 +56,7 @@ khai hỗ trợ GNOME tới 49/50, còn máy này GNOME 51 — chi tiết trong
 | Phím | Việc |
 |---|---|
 | `SUPER + Return` | Terminal |
-| `SUPER + SPACE` | Tìm & mở ứng dụng |
+| `SUPER` (bấm lẻ) | Tìm & mở ứng dụng |
 | `SUPER + B` / `E` | Brave / Nautilus |
 | `SUPER + Tab` | Danh sách cửa sổ, chọn rồi nhảy tới |
 | `SUPER + W` | Đóng cửa sổ |
@@ -72,7 +72,7 @@ khai hỗ trợ GNOME tới 49/50, còn máy này GNOME 51 — chi tiết trong
 | `SUPER + C` | Lịch sử clipboard |
 | `Print` / `SHIFT + Print` | Chụp vùng chọn / cả màn |
 | `SUPER + SHIFT + W` / `CTRL + W` | Chọn ảnh nền / ảnh kế tiếp |
-| `CTRL + SPACE` | Xoay vòng bộ gõ jp / Bamboo / mozc |
+| `SUPER + SPACE` | Xoay vòng bộ gõ jp / Bamboo / mozc |
 
 Bảng đầy đủ kèm lý do từng lựa chọn:
 [`docs/huong-dan-gnome.md`](docs/huong-dan-gnome.md).

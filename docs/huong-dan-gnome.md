@@ -40,7 +40,7 @@ bật cái này thì cửa sổ mới tự chèn vào ô trống, tức là ph�
 | Phím | Việc |
 |---|---|
 | `SUPER + Return` | Terminal (alacritty) |
-| `SUPER + SPACE` | **Tìm & mở ứng dụng** (Overview, gõ tên luôn) |
+| `SUPER` (bấm lẻ) | **Tìm & mở ứng dụng** (Overview, gõ tên luôn) |
 | `SUPER + B` / `E` | Brave (flatpak) / Nautilus |
 | `SUPER + Tab` | Danh sách cửa sổ, chọn rồi nhảy tới — thay `hypr-map -s` cũ |
 
@@ -93,19 +93,24 @@ phím đó, nếu không hai bên tranh nhau và **không phím nào chạy cả
 
 | Phím | Việc |
 |---|---|
-| `CTRL + SPACE` | Xoay vòng jp / Bamboo (Việt) / mozc (Nhật) |
-| `CTRL + SHIFT + SPACE` | Xoay vòng ngược |
+| `SUPER + SPACE` | Xoay vòng jp / Bamboo (Việt) / mozc (Nhật) |
+| `SUPER + SHIFT + SPACE` | Xoay vòng ngược |
 
-**Đổi so với Hyprland**: `SUPER+SPACE` bên GNOME mặc định là đổi bộ gõ, nhưng bên
-Hyprland đó là phím tìm app. Đã nhường `SUPER+SPACE` cho tìm app và đẩy bộ gõ
-sang `CTRL+SPACE` — đúng phím đã đặt trong fcitx5 trước đây nên vẫn quen tay.
-Lưu ý `CTRL+SPACE` trùng với phím gợi ý code của một số IDE.
+**Đổi so với Hyprland**: bên Hyprland `SUPER+SPACE` là phím tìm app, còn GNOME
+mặc định dùng nó để đổi bộ gõ. Đã **giữ theo GNOME**: `SUPER+SPACE` đổi bộ gõ,
+còn tìm app thì **bấm `SUPER` lẻ** rồi gõ tên luôn.
+
+Đã thử phương án ngược lại (tìm app ở `SUPER+SPACE`, bộ gõ sang `CTRL+SPACE`)
+nhưng bỏ: `CTRL+SPACE` trùng với phím gợi ý code của IDE. Vì vậy
+`gnome/keybindings.sh` **để trống** `toggle-overview` và dựa vào
+`org.gnome.mutter overlay-key = 'Super'` — đó là cơ chế mở Overview khi bấm
+`SUPER` lẻ, bind thêm một phím nữa là không cần.
 
 ## Những thứ Hyprland có mà GNOME không
 
 | Hyprland | Thay bằng |
 |---|---|
-| `hypr-map` (bản đồ cửa sổ) | Overview (`SUPER` hoặc `SUPER+SPACE`) hiện mọi cửa sổ mọi workspace |
+| `hypr-map` (bản đồ cửa sổ) | Overview (bấm `SUPER` lẻ) hiện mọi cửa sổ mọi workspace |
 | `hypr-screen` (preset bố trí màn) | Cài đặt → Màn hình. GNOME tự nhớ bố trí theo từng bộ màn hình cắm vào |
 | `hypr-audio` (chọn loa/micro) | Bảng điều khiển nhanh (`SUPER+S`) có sẵn mục chọn thiết bị ra/vào |
 | `hypr-bo` (đổi bộ cấu hình) | Không còn cần — chỉ còn một bộ |
