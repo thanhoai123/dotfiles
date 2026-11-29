@@ -420,6 +420,13 @@ hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_
 hl.bind(mod .. " + SHIFT + A", hl.dsp.exec_cmd(BIN .. "hypr-audio"))      -- menu nguồn phát
 hl.bind(mod .. " + ALT + A",   hl.dsp.exec_cmd(BIN .. "hypr-audio -t"))   -- đảo nhanh loa <-> màn hình
 hl.bind(mod .. " + CTRL + A",  hl.dsp.exec_cmd(BIN .. "hypr-audio -i"))   -- menu micro
+
+-- ── BỘ GÕ (~/.local/bin/hypr-im) ───────────────────────────────
+-- Chuyển thẳng sang một ngôn ngữ, không phải đoán đang ở đâu. Ctrl+Space của fcitx5 giữ nguyên.
+hl.bind(mod .. " + ALT + E",     hl.dsp.exec_cmd(BIN .. "hypr-im -s en"))   -- English
+hl.bind(mod .. " + ALT + V",     hl.dsp.exec_cmd(BIN .. "hypr-im -s vi"))   -- tiếng Việt
+hl.bind(mod .. " + ALT + J",     hl.dsp.exec_cmd(BIN .. "hypr-im -s ja"))   -- tiếng Nhật
+hl.bind(mod .. " + ALT + SPACE", hl.dsp.exec_cmd(BIN .. "hypr-im -t"))      -- xoay vòng EN > VI > JA
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 10%+"),                           { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 10%-"),                           { locked = true, repeating = true })
 

@@ -9,7 +9,7 @@
 
   "modules-left":   ["hyprland/workspaces", "hyprland/submap"],
   "modules-center": ["hyprland/window", "clock"],
-  "modules-right":  ["tray", "cpu", "temperature", "backlight", "pulseaudio", "bluetooth", "network", "battery"],
+  "modules-right":  ["custom/im", "tray", "cpu", "temperature", "backlight", "pulseaudio", "bluetooth", "network", "battery"],
 
   "hyprland/workspaces": {
     "format": "{icon}",
@@ -106,6 +106,16 @@
     "format-plugged": "󰚥 {capacity}%",
     "format-icons": ["󰁺","󰁼","󰁾","󰂀","󰂂","󰁹"],
     "tooltip-format": "{timeTo}  ({power:.1f}W)"
+  },
+
+  // Bộ gõ đang dùng. ShareInputState=All nên state là toàn cục — cần thấy rõ.
+  "custom/im": {
+    "exec": "hypr-im",
+    "return-type": "json",
+    "interval": 1,
+    "signal": 8,
+    "on-click": "hypr-im -t",
+    "on-click-right": "fcitx5-configtool"
   },
 
   "tray": { "icon-size": 17, "spacing": 8 }

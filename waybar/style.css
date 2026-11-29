@@ -37,6 +37,7 @@ window#waybar {
 #window,
 #clock,
 #tray,
+#custom-im,
 #cpu, #temperature, #backlight, #pulseaudio, #bluetooth, #network, #battery {
   background-color: alpha(@base, 0.92);
   color: @text;
@@ -92,6 +93,13 @@ window#waybar.empty #window {
 #bluetooth   { color: @blue; }
 #network     { color: @green; }
 #battery     { color: @green; }
+
+/* Bộ gõ — mỗi ngôn ngữ một màu để nhận ra bằng đuôi mắt */
+#custom-im            { color: @overlay; }
+#custom-im.vi         { color: @crust; background-color: @green; }
+#custom-im.ja         { color: @crust; background-color: @peach; }
+#custom-im.unknown    { color: @yellow; }
+#custom-im.off        { color: @red; }
 
 #temperature.critical,
 #battery.critical {
