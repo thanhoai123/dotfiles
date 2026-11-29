@@ -31,6 +31,10 @@ def _tim_conf():
     if dat_de:
         ungvien.append(dat_de)
     ungvien += [
+        # Bảng LAYOUTS đã tách sang monitors.lua (dùng chung với session
+        # caelestia); hai đường dẫn hyprland.lua giữ lại cho bản cũ.
+        os.path.join(HOME, ".config/hypr/monitors.lua"),
+        os.path.join(HOME, "dotfiles/hypr/monitors.lua"),
         os.path.join(HOME, ".config/hypr/hyprland.lua"),
         os.path.join(HOME, "dotfiles/hypr/hyprland.lua"),
     ]

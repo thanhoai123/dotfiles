@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# hypr-caelestia — khởi động session "Hyprland (Caelestia)".
+#
+# GDM gọi file này qua /usr/share/wayland-sessions/hyprland-caelestia.desktop.
+# Chạy tay cũng được, nhưng phải từ TTY (không lồng trong Hyprland đang chạy).
+#
+# Vì sao cần một launcher riêng mà không gọi thẳng Hyprland -c:
+#   • config của caelestia ghi cứng ~/.config/hypr cho thư mục của chính nó;
+#     bản vá ở ~/.config/hypr-caelestia/hyprland.lua đọc CAELESTIA_HYPR_DIR
+#     thay thế, và biến đó phải có TRƯỚC khi Hyprland nạp Lua.
+#   • ~/.config/hypr vẫn là config Hyprland thường của mình, không bị đụng.
+set -euo pipefail
+
+DIR="${XDG_CONFIG_HOME:-$HOME/.config}/hypr-caelestia"
+
+if [ ! -r "$DIR/hyprland.lua" ]; then
+    echo "hypr-caelestia: chưa có $DIR — chạy ~/dotfiles/scripts/caelestia-setup.sh trước" >&2
+    exit 1
+fi
+
+export CAELESTIA_HYPR_DIR="$DIR"
+exec Hyprland -c "$DIR/hyprland.lua"

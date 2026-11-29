@@ -55,6 +55,17 @@ if [ "$(uname -s)" = "Linux" ]; then
   # chay sau khi symlink cac thu muc config o tren.
   echo "run    bin/hypr-theme -r"; "$DIR/bin/hypr-theme" -r > /dev/null
 
+  # Session Hyprland (Caelestia) — chi phan RIENG cua minh. Ban than config
+  # cua caelestia nam o ~/.config/hypr-caelestia va do
+  # scripts/caelestia-setup.sh dung (khong symlink tu repo: do la code
+  # upstream, moi lan cap nhat lai copy + va lai).
+  if [ -d "$CFG/hypr-caelestia" ]; then
+    link "$DIR/caelestia/hypr-vars.lua" "$CFG/caelestia/hypr-vars.lua"
+    link "$DIR/caelestia/hypr-user.lua" "$CFG/caelestia/hypr-user.lua"
+  else
+    echo "skip   caelestia (chua cai — chay scripts/caelestia-setup.sh)"
+  fi
+
   # Bo go: GNOME dung ibus (khai trong dconf, khong co file de symlink),
   # Hyprland dung fcitx5 (ibus khong implement zwp_input_method_v2 nen duoi
   # Hyprland chi go duoc trong app GTK/Qt). Hai ben doc lap nhau.
